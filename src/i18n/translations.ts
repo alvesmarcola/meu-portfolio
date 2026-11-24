@@ -7,7 +7,9 @@ export type Lang = "pt" | "en";
 const pt = {
   meta: {
     title: "Marco Alves — Desenvolvedor Frontend & Digital Designer",
+    description: "Portfólio de Marco Alves, desenvolvedor frontend e designer digital. Projetos em React, interfaces web, UX/UI e experiências digitais interativas.",
     htmlLang: "pt-BR",
+    ogLocale: "pt_BR",
   },
 
   nav: {
@@ -18,13 +20,18 @@ const pt = {
     skills: "Habilidades",
     resume: "Currículo",
     contact: "Contato",
+    homeLabel: "Marco Alves — início",
     switchLabel: "Mudar idioma para inglês",
+    navigationLabel: "Navegação principal",
+    menuOpenLabel: "Abrir menu de navegação",
+    menuCloseLabel: "Fechar menu de navegação",
   },
 
   hero: {
     label: "00 / INTRODUÇÃO",
     location: "BRASIL — 2026",
     status: "DISPONÍVEL PARA PROJETOS",
+    chromeHint: "MOVA O CURSOR · ARRASTE",
     name: "MARCO ALVES",
     titleLine1: "DESENVOLVEDOR FRONTEND",
     titleLine2: "& EXPERIÊNCIAS DIGITAIS",
@@ -51,6 +58,11 @@ const pt = {
     aboutTitle: "SOBRE",
     featuresTitle: "FUNCIONALIDADES EM DESTAQUE",
     toolsTitle: "FERRAMENTAS / CONHECIMENTOS",
+    categoryTitle: "CATEGORIA",
+    activityTitle: "ATUAÇÃO",
+    technologiesTitle: "TECNOLOGIAS",
+    technologiesNotListed: "Não especificadas no cadastro atual",
+    desktopPending: "Captura real pendente",
     project1: {
       number: "01",
       name: "Imports Alves",
@@ -124,31 +136,60 @@ const pt = {
 
   skills: {
     sectionTag: "03 / CAPACIDADES TÉCNICAS",
-    title: "Tecnologias & Habilidades",
+    title: "Tecnologia, design e solução de ponta a ponta.",
     subtitle:
-      "Competências técnicas consolidadas e aplicadas em projetos reais de produção.",
-    pillars: [
+      "Desenvolvimento completo, interfaces de alto impacto e experiências digitais que unem desempenho, design e funcionalidade.",
+    technologiesLabel: "Tecnologias e ferramentas",
+    specialties: [
       {
         number: "01",
-        category: "Front-End & Frameworks",
-        skills: ["React", "TypeScript", "Next.js", "JavaScript (ES6+)", "HTML5 & CSS3"],
+        category: "Projetos Full Stack",
+        description: "Aplicações web desenvolvidas de ponta a ponta, da interface às integrações e à publicação.",
+        capabilities: ["Front-end e back-end", "APIs e integrações", "Bancos de dados", "Autenticação e painéis", "Infraestrutura e publicação"],
+        skills: ["React", "TypeScript", "Next.js", "JavaScript (ES6+)", "Node.js", "Supabase", "PostgreSQL", "APIs RESTful", "Mercado Pago", "Git & GitHub", "Vite", "Deploy Vercel", "Clean Code", "Otimização Web"],
       },
       {
         number: "02",
-        category: "Estilização & Design",
-        skills: ["Styled Components", "Tailwind CSS", "UI/UX Design", "Design Responsivo", "Microinterações"],
+        category: "Landing Pages & Web Design",
+        description: "Sites e interfaces pensados para comunicar com clareza, responder bem em qualquer tela e facilitar cada interação.",
+        capabilities: ["Landing pages e sites institucionais", "UI/UX e design responsivo", "Animações e microinterações", "Usabilidade e conversão"],
+        skills: ["UI/UX Design", "Design Responsivo", "Styled Components", "Tailwind CSS", "HTML5 & CSS3", "Microinterações"],
       },
       {
         number: "03",
-        category: "Back-End & Dados",
-        skills: ["Supabase", "PostgreSQL", "APIs RESTful", "Node.js", "Mercado Pago"],
-      },
-      {
-        number: "04",
-        category: "Ferramentas & Fluxo",
-        skills: ["Git & GitHub", "Vite", "Deploy Vercel", "Clean Code", "Otimização Web"],
+        category: "Experiências Interativas",
+        description: "Experimentos visuais e componentes interativos que exploram movimento, profundidade e tecnologias web atuais.",
+        capabilities: ["Interfaces dinâmicas", "Experiências tridimensionais", "Componentes interativos", "Experimentação visual"],
+        skills: ["React", "WebGL", "CSS3", "Sites 3D", "Animação de interface"],
       },
     ],
+    honorableLabel: "MENÇÃO HONROSA / PROJETO EXPERIMENTAL",
+    honorableTitle: "IA Local — Assistente Inteligente",
+    honorableDescription: "Assistente pessoal que conversa com modelos servidos pelo Ollama local e consulta trechos dos arquivos escolhidos pelo usuário.",
+    honorableFeatureTitle: "FUNCIONALIDADES DISPONÍVEIS",
+    honorableFeatures: [
+      "Chat local com respostas em streaming e interrupção",
+      "Perfis de uso e seleção dos modelos reportados pelo Ollama",
+      "Biblioteca de documentos com busca local em até três trechos por consulta",
+      "Histórico local com importação e exportação em JSON",
+    ],
+    honorableExperimentTitle: "RECURSOS EXPERIMENTAIS",
+    honorableExperiments: [
+      "REA 6.7.0: análise estática de código selecionado, incluindo projetos JavaScript/Electron",
+      "Relatório PE local com metadados, seções, DLLs importadas e strings candidatas",
+    ],
+    honorableLimitsTitle: "LIMITES E PENDÊNCIAS",
+    honorableLimits: [
+      "Análise nativa aprofundada de EXE/DLL depende de provedor compatível, indisponível no ambiente verificado",
+      "Não identifiquei um módulo de geração de templates de landing pages no código inspecionado",
+    ],
+    honorableStack: ["Interface · HTML / CSS / JavaScript", "Servidor · Node.js", "Runtime · Ollama local", "REA · 6.7.0", "Modelos · DeepSeek R1 / Qwen*"],
+    honorableModelNote: "*O catálogo de modelos é consultado em tempo de execução; a disponibilidade atual não foi confirmada porque o serviço local estava parado.",
+    honorableImageLabel: "APRESENTAÇÃO VISUAL PROVISÓRIA",
+    honorableImagePending: "Captura real do projeto ainda não disponível",
+    honorableImageHint: "A interface local não estava em execução para gerar uma captura nesta revisão.",
+    honorableWindowLabel: "ÍRIS · IA LOCAL",
+    localLabel: "Execução local",
   },
 
   resume: {
@@ -178,6 +219,14 @@ const pt = {
     github: "github.com/omarcoalvess",
     githubLink: "https://github.com/omarcoalvess",
     location: "Nova Petrópolis — RS, Brasil",
+    emailLabel: "E-mail",
+    linkedinLabel: "LinkedIn",
+    githubLabel: "GitHub",
+    baseLabel: "Base",
+    whatsappAriaLabel: "Iniciar conversa no WhatsApp",
+    linkedinAriaLabel: "Perfil de Marco Alves no LinkedIn",
+    githubAriaLabel: "Perfil de Marco Alves no GitHub",
+    emailAriaPrefix: "Enviar e-mail para",
   },
 
   footer: {
@@ -190,6 +239,7 @@ const pt = {
     linkedin: "LINKEDIN",
     copyright: "© 2026 Marco Alves. Todos os direitos reservados.",
     backToTop: "Voltar ao topo ↑",
+    backToTopLabel: "Voltar ao topo da página",
   },
 
   // Chaves de compatibilidade para componentes herdados
@@ -211,6 +261,14 @@ const pt = {
     "Interfaces Digitais",
     "Performance Web",
   ],
+
+  marquees: {
+    heroItems: ["Desenvolvimento Front-end", "UI/UX Design", "Sites 3D", "Criativos Digitais", "Desenvolvimento Web", "Experiências Interativas"],
+    closingItems: ["Criatividade", "Tecnologia", "Design", "Desenvolvimento", "Inovação", "Experiências Digitais"],
+    heroLabel: "Especialidades",
+    closingLabel: "Criatividade e tecnologia",
+    separator: "✦",
+  },
 
   services: {
     label: "03 — SERVIÇOS",
@@ -248,7 +306,9 @@ export type Dict = typeof pt;
 const en: Dict = {
   meta: {
     title: "Marco Alves — Frontend Developer & Digital Designer",
+    description: "Portfolio of Marco Alves, frontend developer and digital designer. Selected work in React, web interfaces, UX/UI and interactive digital experiences.",
     htmlLang: "en",
+    ogLocale: "en_US",
   },
 
   nav: {
@@ -259,13 +319,18 @@ const en: Dict = {
     skills: "Skills",
     resume: "Resume",
     contact: "Contact",
+    homeLabel: "Marco Alves — home",
     switchLabel: "Switch language to Portuguese",
+    navigationLabel: "Primary navigation",
+    menuOpenLabel: "Open navigation menu",
+    menuCloseLabel: "Close navigation menu",
   },
 
   hero: {
     label: "00 / INTRODUCTION",
     location: "BRAZIL — 2026",
     status: "AVAILABLE FOR WORK",
+    chromeHint: "MOVE CURSOR · DRAG",
     name: "MARCO ALVES",
     titleLine1: "FRONTEND DEVELOPER",
     titleLine2: "& DIGITAL EXPERIENCES",
@@ -292,6 +357,11 @@ const en: Dict = {
     aboutTitle: "ABOUT",
     featuresTitle: "FEATURED HIGHLIGHTS",
     toolsTitle: "TOOLS / TECHNOLOGIES",
+    categoryTitle: "CATEGORY",
+    activityTitle: "SCOPE",
+    technologiesTitle: "TECHNOLOGIES",
+    technologiesNotListed: "Not specified in the current project details",
+    desktopPending: "Real desktop capture needed",
     project1: {
       number: "01",
       name: "Imports Alves",
@@ -365,31 +435,60 @@ const en: Dict = {
 
   skills: {
     sectionTag: "03 / TECHNICAL CAPABILITIES",
-    title: "Technologies & Skills",
+    title: "Technology, design and end-to-end solutions.",
     subtitle:
-      "Consolidated technical skills verified and applied in real production projects.",
-    pillars: [
+      "End-to-end development, high-impact interfaces and digital experiences combining performance, design and functionality.",
+    technologiesLabel: "Technologies and tools",
+    specialties: [
       {
         number: "01",
-        category: "Front-End & Frameworks",
-        skills: ["React", "TypeScript", "Next.js", "JavaScript (ES6+)", "HTML5 & CSS3"],
+        category: "Full Stack Projects",
+        description: "End-to-end web applications, from interfaces to integrations and deployment.",
+        capabilities: ["Front-end and back-end", "APIs and integrations", "Databases", "Authentication and dashboards", "Infrastructure and deployment"],
+        skills: ["React", "TypeScript", "Next.js", "JavaScript (ES6+)", "Node.js", "Supabase", "PostgreSQL", "RESTful APIs", "Mercado Pago", "Git & GitHub", "Vite", "Vercel Deploy", "Clean Code", "Web Performance"],
       },
       {
         number: "02",
-        category: "Styling & Interface Design",
-        skills: ["Styled Components", "Tailwind CSS", "UI/UX Design", "Responsive Design", "Micro-interactions"],
+        category: "Landing Pages & Web Design",
+        description: "Websites and interfaces designed to communicate clearly, adapt to every screen and make each interaction intuitive.",
+        capabilities: ["Landing pages and institutional sites", "UI/UX and responsive design", "Animations and micro-interactions", "Usability and conversion"],
+        skills: ["UI/UX Design", "Responsive Design", "Styled Components", "Tailwind CSS", "HTML5 & CSS3", "Micro-interactions"],
       },
       {
         number: "03",
-        category: "Back-End & Data",
-        skills: ["Supabase", "PostgreSQL", "RESTful APIs", "Node.js", "Payment Gateways"],
-      },
-      {
-        number: "04",
-        category: "Tools & Workflow",
-        skills: ["Git & GitHub", "Vite", "Vercel Deploy", "Clean Code", "Web Performance"],
+        category: "Interactive Experiences",
+        description: "Visual experiments and interactive components exploring motion, depth and modern web technology.",
+        capabilities: ["Dynamic interfaces", "Three-dimensional experiences", "Interactive components", "Visual experimentation"],
+        skills: ["React", "WebGL", "CSS3", "3D Websites", "Interface animation"],
       },
     ],
+    honorableLabel: "HONORABLE MENTION / EXPERIMENTAL PROJECT",
+    honorableTitle: "Local AI — Intelligent Assistant",
+    honorableDescription: "A personal assistant that chats with models served by local Ollama and can retrieve excerpts from files selected by the user.",
+    honorableFeatureTitle: "AVAILABLE FEATURES",
+    honorableFeatures: [
+      "Local chat with streaming responses and interruption",
+      "Usage profiles and selection of models reported by Ollama",
+      "Document library with local search across up to three excerpts per query",
+      "Local history with JSON import and export",
+    ],
+    honorableExperimentTitle: "EXPERIMENTAL FEATURES",
+    honorableExperiments: [
+      "REA 6.7.0: static analysis of selected code, including JavaScript/Electron projects",
+      "Local PE report with metadata, sections, imported DLLs and candidate strings",
+    ],
+    honorableLimitsTitle: "LIMITS AND OPEN ITEMS",
+    honorableLimits: [
+      "Deeper native EXE/DLL analysis depends on a compatible provider, unavailable in the checked environment",
+      "No landing-page template generation module was identified in the inspected code",
+    ],
+    honorableStack: ["Interface · HTML / CSS / JavaScript", "Server · Node.js", "Runtime · Local Ollama", "REA · 6.7.0", "Models · DeepSeek R1 / Qwen*"],
+    honorableModelNote: "*The model catalog is queried at runtime; current availability was not confirmed because the local service was stopped.",
+    honorableImageLabel: "TEMPORARY VISUAL PLACEHOLDER",
+    honorableImagePending: "A real project screenshot is not available yet",
+    honorableImageHint: "The local interface was not running to capture in this review.",
+    honorableWindowLabel: "ÍRIS · LOCAL AI",
+    localLabel: "Runs locally",
   },
 
   resume: {
@@ -419,6 +518,14 @@ const en: Dict = {
     github: "github.com/omarcoalvess",
     githubLink: "https://github.com/omarcoalvess",
     location: "Nova Petrópolis — RS, Brazil",
+    emailLabel: "Email",
+    linkedinLabel: "LinkedIn",
+    githubLabel: "GitHub",
+    baseLabel: "Based in",
+    whatsappAriaLabel: "Start a WhatsApp conversation",
+    linkedinAriaLabel: "Marco Alves on LinkedIn",
+    githubAriaLabel: "Marco Alves on GitHub",
+    emailAriaPrefix: "Send email to",
   },
 
   footer: {
@@ -431,6 +538,7 @@ const en: Dict = {
     linkedin: "LINKEDIN",
     copyright: "© 2026 Marco Alves. All rights reserved.",
     backToTop: "Back to top ↑",
+    backToTopLabel: "Back to the top of the page",
   },
 
   // Backward compatibility keys
@@ -452,6 +560,14 @@ const en: Dict = {
     "Digital Interfaces",
     "Web Performance",
   ],
+
+  marquees: {
+    heroItems: ["Front-end Development", "UI/UX Design", "3D Websites", "Digital Creatives", "Web Development", "Interactive Experiences"],
+    closingItems: ["Creativity", "Technology", "Design", "Development", "Innovation", "Digital Experiences"],
+    heroLabel: "Specialties",
+    closingLabel: "Creativity and technology",
+    separator: "✦",
+  },
 
   services: {
     label: "03 — SERVICES",

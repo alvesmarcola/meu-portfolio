@@ -1,147 +1,88 @@
-import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "../../i18n/useLanguage";
-import importsAlvesWeb from "../../assets/resenha-sports.png";
-import importsAlvesPhone from "../../assets/alves-store-showcase.png";
-import mbrunoWeb from "../../assets/projeto1.png";
-import mbrunoPhone from "../../assets/mbruno-showcase.png";
-
+import alvesMobile from "../../assets/alves-store-showcase.png";
+import mbrunoDesktop from "../../assets/projeto1.png";
+import mbrunoMobile from "../../assets/mbruno-showcase.png";
+import { ProjectShowcase } from "./ProjectShowcase";
 import {
-  ProjectsSection,
   ProjectsInner,
+  ProjectsList,
+  ProjectsSection,
   SectionHeader,
+  SectionSubtitle,
   SectionTag,
   SectionTitle,
-  SectionSubtitle,
-  ProjectsList,
-  ProjectCard,
-  ProjectInfo,
-  ProjectTopRow,
-  ProjectTitle,
-  ProjectDescription,
-  TechList,
-  TechTag,
-  ProjectLink,
-  VisualShowcase,
-  DeviceBadge,
 } from "./style";
 
 export function Projects() {
   const { t } = useLanguage();
-  const p = t.projects;
+  const projects = t.projects;
+  const importsAlves = projects.project1;
+  const mbruno = projects.project2;
 
   return (
     <ProjectsSection id="projetos">
       <ProjectsInner>
         <SectionHeader>
-          <SectionTag>{p.sectionTag}</SectionTag>
-          <SectionTitle>{p.title}</SectionTitle>
-          <SectionSubtitle>{p.subtitle}</SectionSubtitle>
+          <SectionTag>{projects.sectionTag}</SectionTag>
+          <SectionTitle>{projects.title}</SectionTitle>
+          <SectionSubtitle>{projects.subtitle}</SectionSubtitle>
         </SectionHeader>
 
         <ProjectsList>
-          {/* Projeto 01 — Imports Alves */}
-          <ProjectCard>
-            <ProjectInfo>
-              <ProjectTopRow>
-                <span className="number">{p.project1.number}</span>
-                <span className="category">{p.project1.category}</span>
-              </ProjectTopRow>
+          <ProjectShowcase
+            number={importsAlves.number}
+            name={importsAlves.name}
+            category={importsAlves.category}
+            categoryLabel={projects.categoryTitle}
+            type={importsAlves.type}
+            highlight={importsAlves.features[0]}
+            description={importsAlves.description}
+            highlights={importsAlves.features.slice(1)}
+            highlightsLabel={projects.featuresTitle}
+            activity={[]}
+            activityLabel={projects.activityTitle}
+            technologies={importsAlves.tools}
+            technologiesLabel={projects.technologiesTitle}
+            technologiesFallback={projects.technologiesNotListed}
+            projectLabel={projects.label}
+            projectLinkLabel={projects.viewProject}
+            link={importsAlves.link}
+            linkLabel={projects.viewProject}
+            imageAlt={importsAlves.alt}
+            mobileImage={{ src: alvesMobile, width: 1200, height: 800 }}
+            alignment="right"
+            direction="left"
+            motionIntensity={0.55}
+            desktopPendingLabel={projects.desktopPending}
+          />
 
-              <ProjectTitle>{p.project1.name}</ProjectTitle>
-              <ProjectDescription>{p.project1.description}</ProjectDescription>
-
-              <TechList>
-                {p.project1.tools.map((tool) => (
-                  <TechTag key={tool}>{tool}</TechTag>
-                ))}
-              </TechList>
-
-              <ProjectLink
-                href={p.project1.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${p.viewProject} — ${p.project1.name}`}
-              >
-                <span>{p.viewProject}</span>
-                <ArrowUpRight size={16} />
-              </ProjectLink>
-            </ProjectInfo>
-
-            <VisualShowcase>
-              <a
-                href={p.project1.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={p.project1.alt}
-              >
-                <img
-                  src={importsAlvesWeb}
-                  alt={p.project1.alt}
-                  className="main-img"
-                  loading="lazy"
-                />
-                <DeviceBadge>
-                  <img
-                    src={importsAlvesPhone}
-                    alt="Imports Alves Mobile Version"
-                    loading="lazy"
-                  />
-                </DeviceBadge>
-              </a>
-            </VisualShowcase>
-          </ProjectCard>
-
-          {/* Projeto 02 — MBruno Seguros */}
-          <ProjectCard>
-            <ProjectInfo>
-              <ProjectTopRow>
-                <span className="number">{p.project2.number}</span>
-                <span className="category">{p.project2.category}</span>
-              </ProjectTopRow>
-
-              <ProjectTitle>{p.project2.name}</ProjectTitle>
-              <ProjectDescription>{p.project2.description}</ProjectDescription>
-
-              <TechList>
-                {p.project2.tools.map((tool) => (
-                  <TechTag key={tool}>{tool}</TechTag>
-                ))}
-              </TechList>
-
-              <ProjectLink
-                href={p.project2.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${p.viewProject} — ${p.project2.name}`}
-              >
-                <span>{p.viewProject}</span>
-                <ArrowUpRight size={16} />
-              </ProjectLink>
-            </ProjectInfo>
-
-            <VisualShowcase>
-              <a
-                href={p.project2.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={p.project2.alt}
-              >
-                <img
-                  src={mbrunoWeb}
-                  alt={p.project2.alt}
-                  className="main-img"
-                  loading="lazy"
-                />
-                <DeviceBadge>
-                  <img
-                    src={mbrunoPhone}
-                    alt="MBruno Seguros Mobile Version"
-                    loading="lazy"
-                  />
-                </DeviceBadge>
-              </a>
-            </VisualShowcase>
-          </ProjectCard>
+          <ProjectShowcase
+            number={mbruno.number}
+            name={mbruno.name}
+            category={mbruno.category}
+            categoryLabel={projects.categoryTitle}
+            type={mbruno.type}
+            highlight={mbruno.features[0]}
+            description={mbruno.description}
+            highlights={mbruno.features.slice(1)}
+            highlightsLabel={projects.featuresTitle}
+            activity={mbruno.tools}
+            activityLabel={projects.activityTitle}
+            technologies={[]}
+            technologiesLabel={projects.technologiesTitle}
+            technologiesFallback={projects.technologiesNotListed}
+            projectLabel={projects.label}
+            projectLinkLabel={projects.viewProject}
+            link={mbruno.link}
+            linkLabel={projects.viewProject}
+            imageAlt={mbruno.alt}
+            desktopImage={{ src: mbrunoDesktop, width: 1824, height: 857 }}
+            mobileImage={{ src: mbrunoMobile, width: 1200, height: 800 }}
+            alignment="left"
+            direction="right"
+            motionIntensity={0.7}
+            desktopPendingLabel={projects.desktopPending}
+          />
         </ProjectsList>
       </ProjectsInner>
     </ProjectsSection>

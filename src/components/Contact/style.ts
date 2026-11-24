@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const ContactSection = styled.section`
   width: 100%;
   padding: 120px 48px 100px;
-  background: #ffffff;
+  background: var(--portfolio-paper, #ffffff);
   color: #111215;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
 
@@ -130,7 +130,7 @@ export const ContactChannelsGrid = styled.div`
 
 export const ChannelCard = styled.a`
   padding: 24px;
-  background: #fafafa;
+  background: var(--portfolio-paper, #fafafa);
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 14px;
   text-decoration: none;
@@ -168,7 +168,7 @@ export const ChannelCard = styled.a`
   &:hover {
     border-color: rgba(0, 0, 0, 0.2);
     transform: translateY(-2px);
-    background: #ffffff;
+    background: var(--portfolio-paper, #ffffff);
 
     span.val svg {
       color: #111215;
@@ -179,7 +179,7 @@ export const ChannelCard = styled.a`
 
 export const LocationCard = styled.div`
   padding: 24px;
-  background: #fafafa;
+  background: var(--portfolio-paper, #fafafa);
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 14px;
   display: flex;

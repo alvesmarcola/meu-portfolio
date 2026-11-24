@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const FooterSection = styled.footer`
   width: 100%;
   padding: 36px 48px;
-  background: #fafafa;
+  background: var(--portfolio-paper, #fafafa);
   color: #71717a;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
 
@@ -41,8 +41,10 @@ export const Copyright = styled.span`
 
 export const FooterLinks = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 24px;
+  row-gap: 10px;
 
   a {
     color: #71717a;
@@ -51,6 +53,12 @@ export const FooterLinks = styled.div`
 
     &:hover {
       color: #111215;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--portfolio-focus-ring);
+      outline-offset: 4px;
+      border-radius: 2px;
     }
   }
 

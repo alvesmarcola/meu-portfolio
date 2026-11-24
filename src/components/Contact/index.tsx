@@ -36,7 +36,7 @@ export function Contact() {
             href={c.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Iniciar conversa no WhatsApp"
+            aria-label={c.whatsappAriaLabel}
           >
             <MessageCircle size={18} />
             <span>{c.primaryButton}</span>
@@ -48,9 +48,9 @@ export function Contact() {
         <ContactChannelsGrid>
           <ChannelCard
             href={`mailto:${c.email}`}
-            aria-label={`Enviar e-mail para ${c.email}`}
+            aria-label={`${c.emailAriaPrefix} ${c.email}`}
           >
-            <span className="label">E-mail</span>
+            <span className="label">{c.emailLabel}</span>
             <span className="val">
               {c.email}
               <ArrowUpRight size={14} />
@@ -61,9 +61,9 @@ export function Contact() {
             href={c.linkedinLink}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Perfil no LinkedIn de Marco Alves"
+            aria-label={c.linkedinAriaLabel}
           >
-            <span className="label">LinkedIn</span>
+            <span className="label">{c.linkedinLabel}</span>
             <span className="val">
               {c.linkedin}
               <ArrowUpRight size={14} />
@@ -74,9 +74,9 @@ export function Contact() {
             href={c.githubLink}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Perfil no GitHub de Marco Alves"
+            aria-label={c.githubAriaLabel}
           >
-            <span className="label">GitHub</span>
+            <span className="label">{c.githubLabel}</span>
             <span className="val">
               {c.github}
               <ArrowUpRight size={14} />
@@ -84,7 +84,7 @@ export function Contact() {
           </ChannelCard>
 
           <LocationCard>
-            <span className="label">Base</span>
+            <span className="label">{c.baseLabel}</span>
             <span className="val">{c.location}</span>
           </LocationCard>
         </ContactChannelsGrid>

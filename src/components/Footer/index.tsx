@@ -27,7 +27,7 @@ export function Footer() {
           <a href="#contato">{n.contact}</a>
         </FooterLinks>
 
-        <BackToTopBtn href="#inicio" aria-label="Voltar ao topo da página">
+        <BackToTopBtn href="#inicio" aria-label={f.backToTopLabel}>
           {f.backToTop}
         </BackToTopBtn>
       </FooterInner>

@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const AboutSection = styled.section`
   width: 100%;
   padding: 120px 48px;
-  background: #fafafa;
+  background: var(--portfolio-paper, #fafafa);
   color: #111215;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
 

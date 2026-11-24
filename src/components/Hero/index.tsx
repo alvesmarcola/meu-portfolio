@@ -13,7 +13,9 @@ import {
   SecondaryButton,
   BottomMeta,
   MetaBlock,
+  LiquidChromeLayer,
 } from "./style";
+import { LiquidChromeScene } from "./LiquidChromeScene";
 
 export function Hero() {
   const { t } = useLanguage();
@@ -21,6 +23,9 @@ export function Hero() {
 
   return (
     <HeroSection id="inicio">
+      <LiquidChromeLayer>
+        <LiquidChromeScene hint={h.chromeHint} />
+      </LiquidChromeLayer>
       <HeroInner>
         {/* Top Architectural Metadata Strip */}
         <TopMeta>
