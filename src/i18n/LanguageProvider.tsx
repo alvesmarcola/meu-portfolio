@@ -12,10 +12,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const t = translations[lang];
 
-  // Mantém <html lang> e o título da aba em sincronia com o idioma
+  // Mantém o idioma do documento, título e metadados sociais sincronizados.
   useEffect(() => {
     document.documentElement.lang = t.meta.htmlLang;
     document.title = t.meta.title;
+    const updateMeta = (selector: string, content: string) => {
+      document.querySelector<HTMLMetaElement>(selector)?.setAttribute("content", content);
+    };
+    updateMeta('meta[name="description"]', t.meta.description);
+    updateMeta('meta[property="og:title"]', t.meta.title);
+    updateMeta('meta[property="og:description"]', t.meta.description);
+    updateMeta('meta[property="og:locale"]', t.meta.ogLocale);
+    updateMeta('meta[name="twitter:title"]', t.meta.title);
+    updateMeta('meta[name="twitter:description"]', t.meta.description);
   }, [t]);
 
   const value = useMemo(() => ({ lang, t, toggleLang }), [lang, t, toggleLang]);
