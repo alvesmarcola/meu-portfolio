@@ -172,7 +172,13 @@ export const ProjectEyebrow = styled.div`
   text-transform: uppercase;
 
   .number { color: #1a1a1a; font-size: 14px; }
-  .category { text-align: right; }
+  .category {
+    max-width: calc(100% - 48px);
+    min-width: 0;
+    line-height: 1.5;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
 `;
 
 export const ProjectName = styled.h3`
@@ -370,6 +376,24 @@ export const ProjectStage = styled.a`
     min-height: 0;
     aspect-ratio: 1.16 / 1;
     margin: 16px 0 0;
+
+    &[data-mobile-focus="true"] {
+      aspect-ratio: 1.16 / 1;
+
+      .laptop {
+        display: none;
+      }
+
+      .phone > div {
+        top: 50%;
+        right: auto;
+        bottom: auto;
+        left: 50%;
+        width: 38%;
+        height: 92%;
+        transform: translate3d(-50%, -50%, 70px);
+      }
+    }
   }
 
   @media (hover: none) {
@@ -451,6 +475,19 @@ export const Laptop = styled.div`
     transform-origin: right center;
   }
 
+  &[data-screen="desktop"][data-fit="contain"] {
+    top: 12%;
+    left: 3%;
+    width: 94%;
+    height: 66%;
+
+    .screen-image {
+      object-fit: contain;
+      object-position: center top;
+      transform: none;
+    }
+  }
+
   @media (max-width: 700px) {
     top: 5%;
     left: 2%;
@@ -508,6 +545,18 @@ export const Phone = styled.div`
     object-position: center 55%;
     transform: scale(1.42);
     transform-origin: center 55%;
+  }
+
+  &[data-fit="contain"] {
+    .phone-screen {
+      background: #f3eff8;
+    }
+
+    .screen-image {
+      object-fit: contain;
+      object-position: center top;
+      transform: none;
+    }
   }
 
   @media (max-width: 700px) {

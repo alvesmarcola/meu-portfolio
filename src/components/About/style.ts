@@ -136,3 +136,147 @@ export const PillarCard = styled.div`
     padding: 22px 18px;
   }
 `;
+
+export const ComparisonSection = styled.section`
+  margin-top: clamp(72px, 10vw, 136px);
+  min-width: 0;
+`;
+
+export const ComparisonHeader = styled.header`
+  max-width: 780px;
+  margin-bottom: 32px;
+
+  h3 {
+    margin: 0 0 14px;
+    color: #111215;
+    font-size: clamp(26px, 4vw, 44px);
+    font-weight: 650;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 62ch;
+    margin: 0;
+    color: #52525b;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+`;
+
+export const ComparisonGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+`;
+
+export const ComparisonCard = styled.article`
+  min-width: 0;
+  padding: clamp(22px, 3.2vw, 36px);
+  border: 1px solid rgba(17, 18, 21, 0.1);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 18px 48px -36px rgba(17, 18, 21, 0.22);
+
+  &[data-tone="risk"] {
+    background: linear-gradient(160deg, #fffafa, #ffffff 40%);
+
+    .badge {
+      color: #a33232;
+      background: #fff0ef;
+      border-color: rgba(163, 50, 50, 0.17);
+    }
+
+    .item-number { color: #b66c6c; }
+  }
+
+  &[data-tone="engineering"] {
+    border-color: rgba(109, 40, 217, 0.2);
+    background: linear-gradient(160deg, #faf8ff, #ffffff 42%);
+
+    .badge {
+      color: #5b21b6;
+      background: #f2ebff;
+      border-color: rgba(109, 40, 217, 0.18);
+    }
+
+    .item-number { color: #7c55ba; }
+  }
+
+  .badge {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 8px 11px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-family: 'Space Grotesk', monospace, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  h4 {
+    margin: 0 0 24px;
+    color: #111215;
+    font-size: clamp(20px, 2.4vw, 27px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  ul {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .item-number {
+    padding-top: 2px;
+    font-family: 'Space Grotesk', monospace, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .item-copy {
+    min-width: 0;
+  }
+
+  h5 {
+    margin: 0 0 5px;
+    color: #222228;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  li p {
+    margin: 0;
+    color: #5a5a63;
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+`;

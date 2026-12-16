@@ -10,6 +10,7 @@ import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { InfiniteMarquee } from "./components/Marquee";
 import { useLanguage } from "./i18n/useLanguage";
+import { ScrollReveal } from "./components/ScrollReveal";
 
 function App() {
   const { t } = useLanguage();
@@ -19,7 +20,9 @@ function App() {
     <>
       <Navbar />
       <main>
-        <Hero />
+        <ScrollReveal>
+          <Hero />
+        </ScrollReveal>
         <InfiniteMarquee
           items={heroItems}
           direction="right"
@@ -27,7 +30,9 @@ function App() {
           separator={separator}
         />
         <Projects />
-        <About />
+        <ScrollReveal>
+          <About />
+        </ScrollReveal>
         <Skills />
         <Resume />
         <InfiniteMarquee
@@ -37,7 +42,9 @@ function App() {
           label={closingLabel}
           separator={separator}
         />
-        <Contact />
+        <ScrollReveal>
+          <Contact />
+        </ScrollReveal>
       </main>
       <Footer />
     </>

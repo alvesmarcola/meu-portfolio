@@ -21,6 +21,7 @@ export type ProjectImage = {
   src: string;
   width: number;
   height: number;
+  fit?: "cover" | "contain";
 };
 
 export type ProjectShowcaseProps = {
@@ -47,6 +48,7 @@ export type ProjectShowcaseProps = {
   mobileImage: ProjectImage;
   alignment: "left" | "right";
   direction: "left" | "right";
+  mobileFocus?: boolean;
   motionIntensity?: number;
   desktopPendingLabel: string;
 };
@@ -75,6 +77,7 @@ export function ProjectShowcase({
   mobileImage,
   alignment,
   direction,
+  mobileFocus = false,
   motionIntensity = 0.65,
   desktopPendingLabel,
 }: ProjectShowcaseProps) {
@@ -146,6 +149,7 @@ export function ProjectShowcase({
         data-project-scene
         data-revealed={isVisible}
         data-direction={direction}
+        data-mobile-focus={mobileFocus}
         href={link}
         target="_blank"
         rel="noopener noreferrer"
@@ -153,7 +157,10 @@ export function ProjectShowcase({
         tabIndex={isVisible ? undefined : -1}
       >
         <div className="laptop" aria-hidden="true">
-          <Laptop data-screen={desktopImage ? "desktop" : "pending"}>
+          <Laptop
+            data-screen={desktopImage ? "desktop" : "pending"}
+            data-fit={desktopImage?.fit}
+          >
             <div className="laptop-screen-frame">
               <div className="laptop-screen">
                 {desktopImage ? (
@@ -162,6 +169,7 @@ export function ProjectShowcase({
                     src={desktopImage.src}
                     width={desktopImage.width}
                     height={desktopImage.height}
+                    data-fit={desktopImage.fit}
                     alt=""
                     loading="lazy"
                     decoding="async"
@@ -178,7 +186,7 @@ export function ProjectShowcase({
           </Laptop>
         </div>
         <div className="phone" aria-hidden="true">
-          <Phone>
+          <Phone data-fit={mobileImage.fit}>
             <div className="phone-screen">
               <span className="phone-notch" />
               <img
@@ -186,6 +194,7 @@ export function ProjectShowcase({
                 src={mobileImage.src}
                 width={mobileImage.width}
                 height={mobileImage.height}
+                data-fit={mobileImage.fit}
                 alt=""
                 loading="lazy"
                 decoding="async"

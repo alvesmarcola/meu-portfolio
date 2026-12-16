@@ -65,20 +65,20 @@ const pt = {
     desktopPending: "Captura real pendente",
     project1: {
       number: "01",
-      name: "Imports Alves",
-      type: "E-COMMERCE",
-      category: "E-COMMERCE & LOJA VIRTUAL",
+      name: "Rota — Plataforma de Viagens e Roteiros Inteligentes",
+      type: "Micro SaaS autoral · B2C & B2B",
+      category: "Micro SaaS • Plataforma de Viagens (B2C & B2B)",
       description:
-        "Loja virtual desenvolvida para comércio e vestuário esportivo. Foco no desenvolvimento da experiência de compra fluida e moderna, catálogo dinâmico de produtos, carrinho responsivo e fluxo de pagamento seguro integrado.",
+        "Micro SaaS desenvolvida de ponta a ponta para transformar o planejamento de viagens. A Rota conecta viajantes e agências de turismo em um único ecossistema: permite descobrir destinos (Atlas), estruturar roteiros passo a passo, organizar conexões e transportes, além de oferecer ferramentas dedicadas e demonstração comercial para agências de viagens.",
       features: [
-        "Catálogo de produtos dinâmico",
-        "Carrinho de compras",
-        "Sistema de pedidos",
-        "Fluxo de pagamento seguro",
+        "Planejamento estruturado de roteiros (destino, conexões e logística de transporte)",
+        "Módulo Atlas para explorar destinos e acessar ferramentas de apoio ao viajante",
+        "Ambiente B2B com fluxo dedicado e demo interativa para agências de viagens",
+        "Interface responsiva de alta conversão, identidade off-white e roxo índigo, e tipografia editorial",
       ],
-      tools: ["Next.js", "React", "Supabase", "Tailwind CSS", "Mercado Pago"],
-      link: "https://www.importsalves.com.br/",
-      alt: "Projeto Imports Alves E-commerce",
+      tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+      link: "https://rota-viagens-marco.vercel.app/",
+      alt: "Rota — plataforma de viagens e roteiros inteligentes, desktop e mobile",
     },
     project2: {
       number: "02",
@@ -110,11 +110,88 @@ const pt = {
     titleLine1: "INTERFACES PRECISAS,",
     titleLine2: "EXPERIÊNCIAS QUE CONVERTEM.",
     description:
-      "Atuo na criação de interfaces digitais contemporâneas, unindo sensibilidade estética para design minimalista ao rigor técnico de desenvolvimento de software.",
+      "Desenvolvedor Full-Stack focado em produtos digitais rápidos, com experiência do usuário intencional e engenharia de software sólida.",
     paragraph1:
-      "Atuo na criação de interfaces digitais contemporâneas, unindo sensibilidade estética para design minimalista ao rigor técnico de desenvolvimento de software.",
+      "Desenvolvedor Full-Stack focado em construir produtos digitais rápidos, com experiência do usuário intencional e arquitetura sólida.",
     paragraph2:
-      "Minha trajetória combina o domínio do ecossistema moderno de desenvolvimento frontend (React, TypeScript e Next.js), a gestão prática de e-commerce real e a disciplina metódica adquirida na graduação em Educação Física e extensão em saúde. O resultado é uma atuação pautada em clareza, pontualidade e foco em soluções funcionais.",
+      "Utilizo a Inteligência Artificial para acelerar entregas, nunca como substituta do domínio técnico — minha base vem da prática de programação anterior à popularização dessas ferramentas. Criar uma interface bonita em minutos ficou fácil; o diferencial está em entregar sistemas seguros, realmente responsivos e sem falhas ocultas que comprometem projetos feitos sem engenharia.",
+    comparison: {
+      title: "Gerado no piloto automático vs. engenharia assistida por IA",
+      subtitle:
+        "A IA acelera a execução. Segurança, arquitetura e experiência mobile continuam exigindo decisões técnicas.",
+      generic: {
+        badge: "Padrão Genérico • Risco Crítico",
+        title: "Projeto gerado apenas por IA",
+        items: [
+          {
+            title: "Chaves e credenciais expostas",
+            description:
+              "README e arquivos .env podem acabar versionados com strings de conexão, chaves e segredos em texto puro; tokens privados no front-end ficam visíveis pelo DevTools.",
+          },
+          {
+            title: "Rotas e painéis sem proteção",
+            description:
+              "Caminhos previsíveis como /admin, sem validação de sessão e autorização no servidor, facilitam o acesso indevido a áreas administrativas.",
+          },
+          {
+            title: "Banco de dados sem isolamento",
+            description:
+              "RLS ausente ou permissiva e queries sem parametrização podem expor dados entre usuários e abrir espaço para SQL injection e falhas de autorização como IDOR.",
+          },
+          {
+            title: "Validação só no navegador",
+            description:
+              "Regras de negócio e preços confiados apenas à interface podem ser contornados com requisições diretas à API.",
+          },
+          {
+            title: "APIs e webhooks abertos",
+            description:
+              "Sem rate limiting, endpoints ficam sujeitos a abuso; webhooks sem validação de assinatura podem aceitar eventos falsificados.",
+          },
+          {
+            title: "Mobile quebrado e visual de template",
+            description:
+              "Larguras fixas e falta de testes em dispositivos reais causam overflow horizontal, botões cortados e interfaces genéricas.",
+          },
+        ],
+      },
+      engineered: {
+        badge: "Engenharia Real • Arquitetura Blindada",
+        title: "Engenharia assistida por IA",
+        items: [
+          {
+            title: "Gestão estrita de segredos",
+            description:
+              "Credenciais fora da documentação e do código-fonte, variáveis de ambiente isoladas no servidor e .gitignore revisado.",
+          },
+          {
+            title: "Controle de acesso rigoroso",
+            description:
+              "Autenticação e autorização verificadas no backend, middlewares de proteção e áreas administrativas isoladas.",
+          },
+          {
+            title: "Banco de dados protegido",
+            description:
+              "Modelagem relacional clara, políticas de RLS adequadas, queries parametrizadas e permissões limitadas por usuário.",
+          },
+          {
+            title: "Validação no servidor e APIs seguras",
+            description:
+              "Regras de negócio verificadas no backend, rate limiting, CORS restrito e assinaturas de webhook validadas criptograficamente.",
+          },
+          {
+            title: "Mobile-first e responsividade real",
+            description:
+              "Layout testado em telas estreitas, sem overflow horizontal, zoom indesejado em inputs ou componentes quebrados.",
+          },
+          {
+            title: "Identidade própria e performance",
+            description:
+              "Design autoral, paginação e queries otimizadas para manter a experiência responsiva conforme o produto cresce.",
+          },
+        ],
+      },
+    },
     cards: [
       {
         number: "01",
@@ -201,7 +278,7 @@ const pt = {
     viewButton: "Visualizar no navegador",
     badge: "PDF • Padrão ATS • Pronto para download",
     infoText:
-      "Desenvolvedor Full-Stack, Gestor de E-commerce e graduando em Educação Física.",
+      "Desenvolvedor Full-Stack e Gestor de Saas.",
   },
 
   contact: {
@@ -216,8 +293,8 @@ const pt = {
     whatsappLink: "https://wa.me/54997053527",
     linkedin: "linkedin.com/in/omarcoalvess",
     linkedinLink: "https://linkedin.com/in/omarcoalvess",
-    github: "github.com/omarcoalvess",
-    githubLink: "https://github.com/omarcoalvess",
+    github: "github.com/alvesmarcola",
+    githubLink: "https://github.com/alvesmarcola",
     location: "Nova Petrópolis — RS, Brasil",
     emailLabel: "E-mail",
     linkedinLabel: "LinkedIn",
@@ -364,20 +441,20 @@ const en: Dict = {
     desktopPending: "Real desktop capture needed",
     project1: {
       number: "01",
-      name: "Imports Alves",
-      type: "E-COMMERCE",
-      category: "E-COMMERCE & ONLINE STORE",
+      name: "Rota — Travel and Smart Itinerary Platform",
+      type: "Independent Micro SaaS · B2C & B2B",
+      category: "Micro SaaS • Travel Platform (B2C & B2B)",
       description:
-        "Modern online store built for sports merchandise and apparel. Focused on delivering a seamless shopping experience, dynamic product catalog, responsive cart flow, and secure payment integration.",
+        "An end-to-end Micro SaaS built to transform travel planning. Rota connects travelers and travel agencies in one ecosystem: discover destinations with Atlas, structure itineraries step by step, organize connections and transport, and access dedicated tools and a commercial demo for travel agencies.",
       features: [
-        "Dynamic product catalog",
-        "Shopping cart",
-        "Order management system",
-        "Secure payment flow",
+        "Structured itinerary planning for destinations, connections, and transport logistics",
+        "Atlas module for exploring destinations and traveler support tools",
+        "Dedicated B2B experience and interactive demo for travel agencies",
+        "Responsive, conversion-focused interface with an off-white and indigo palette and editorial typography",
       ],
-      tools: ["Next.js", "React", "Supabase", "Tailwind CSS", "Mercado Pago"],
-      link: "https://www.importsalves.com.br/",
-      alt: "Imports Alves E-commerce Project",
+      tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+      link: "https://rota-viagens-marco.vercel.app/",
+      alt: "Rota — travel and smart itinerary platform, desktop and mobile",
     },
     project2: {
       number: "02",
@@ -409,11 +486,88 @@ const en: Dict = {
     titleLine1: "PRECISE INTERFACES,",
     titleLine2: "HIGH-CONVERTING EXPERIENCES.",
     description:
-      "I create contemporary digital interfaces, fusing minimalist design sensibilities with software engineering precision.",
+      "Full-stack developer focused on fast digital products, intentional user experiences, and solid software engineering.",
     paragraph1:
-      "I create contemporary digital interfaces, fusing minimalist design sensibilities with software engineering precision.",
+      "Full-stack developer focused on building fast digital products with intentional user experiences and solid architecture.",
     paragraph2:
-      "My background brings together mastery of the modern front-end ecosystem (React, TypeScript, Next.js), hands-on operational leadership of an active e-commerce store, and the analytical discipline from my Physical Education and health extension degree. This yields clarity, reliability, and pragmatic technical execution.",
+      "I use AI to accelerate delivery, never as a substitute for technical expertise — my foundation comes from hands-on programming before these tools became mainstream. Building a polished interface in minutes is easy; the real difference is delivering secure, genuinely responsive systems without the hidden failures of projects built without engineering.",
+    comparison: {
+      title: "Autopilot generation vs. AI-assisted engineering",
+      subtitle:
+        "AI accelerates implementation. Security, architecture, and mobile experience still require engineering decisions.",
+      generic: {
+        badge: "Generic Output • Critical Risk",
+        title: "AI-only generated project",
+        items: [
+          {
+            title: "Exposed keys and credentials",
+            description:
+              "README files and .env files may be committed with connection strings, API keys, and plaintext secrets; private tokens in front-end code are visible in DevTools.",
+          },
+          {
+            title: "Unprotected routes and dashboards",
+            description:
+              "Predictable paths such as /admin without server-side session and authorization checks can expose administrative areas.",
+          },
+          {
+            title: "Unisolated database access",
+            description:
+              "Missing or permissive RLS and unparameterized queries can expose data across users and create opportunities for SQL injection and authorization flaws such as IDOR.",
+          },
+          {
+            title: "Browser-only validation",
+            description:
+              "Business rules and prices trusted only to the interface can be bypassed with direct API requests.",
+          },
+          {
+            title: "Open APIs and webhooks",
+            description:
+              "Without rate limiting, endpoints are vulnerable to abuse; webhooks without signature validation may accept forged events.",
+          },
+          {
+            title: "Broken mobile layouts and template visuals",
+            description:
+              "Fixed widths and no testing on real devices lead to horizontal overflow, clipped buttons, and generic interfaces.",
+          },
+        ],
+      },
+      engineered: {
+        badge: "Real Engineering • Secure Architecture",
+        title: "AI-assisted engineering",
+        items: [
+          {
+            title: "Strict secrets management",
+            description:
+              "Credentials kept out of documentation and source code, environment variables isolated on the server, and .gitignore reviewed.",
+          },
+          {
+            title: "Rigorous access control",
+            description:
+              "Authentication and authorization checked in the backend, protected middleware, and isolated administrative areas.",
+          },
+          {
+            title: "Protected database",
+            description:
+              "Clear relational modeling, appropriate RLS policies, parameterized queries, and user-scoped permissions.",
+          },
+          {
+            title: "Server-side validation and secure APIs",
+            description:
+              "Business rules validated in the backend, rate limiting, restricted CORS, and cryptographic webhook signature checks.",
+          },
+          {
+            title: "Mobile-first, real responsiveness",
+            description:
+              "Layouts tested on narrow screens, without horizontal overflow, unwanted input zoom, or broken components.",
+          },
+          {
+            title: "Distinct identity and performance",
+            description:
+              "Original design, pagination, and optimized queries keep the experience responsive as the product grows.",
+          },
+        ],
+      },
+    },
     cards: [
       {
         number: "01",
@@ -500,7 +654,7 @@ const en: Dict = {
     viewButton: "View in browser",
     badge: "PDF • ATS Standard • Ready for download",
     infoText:
-      "Full-Stack Developer, E-commerce Manager and Physical Education undergraduate.",
+      "Full-Stack Developer and Saas Specialist.",
   },
 
   contact: {
@@ -515,8 +669,8 @@ const en: Dict = {
     whatsappLink: "https://wa.me/54997053527",
     linkedin: "linkedin.com/in/omarcoalvess",
     linkedinLink: "https://linkedin.com/in/omarcoalvess",
-    github: "github.com/omarcoalvess",
-    githubLink: "https://github.com/omarcoalvess",
+    github: "github.com/alvesmarcola",
+    githubLink: "https://github.com/alvesmarcola",
     location: "Nova Petrópolis — RS, Brazil",
     emailLabel: "Email",
     linkedinLabel: "LinkedIn",
