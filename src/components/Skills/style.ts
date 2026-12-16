@@ -430,12 +430,13 @@ export const HonorableVisual = styled.div`
   }
   .preview-topbar i { width: 5px; height: 5px; border-radius: 50%; background: #55545e; }
   .preview-topbar b { margin-left: 5px; font-family: 'Space Grotesk', monospace, sans-serif; font-size: 7px; font-weight: 500; letter-spacing: 0.12em; }
-  .preview-empty {
-    display: grid;
-    min-height: 140px;
-    place-items: center;
-    color: var(--portfolio-accent-soft);
-    background: radial-gradient(circle at 50% 48%, var(--portfolio-accent-glow), transparent 46%), linear-gradient(145deg, #17171c, #0e0e12);
+  .preview-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2048 / 1229;
+    object-fit: cover;
+    background: #f7f8fa;
   }
 
   .visual-label {

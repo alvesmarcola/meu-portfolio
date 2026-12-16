@@ -2,6 +2,7 @@ import { useEffect, type PointerEvent } from "react";
 import { BrainCircuit, CodeXml, PanelsTopLeft, Sparkles } from "lucide-react";
 import { useLanguage } from "../../i18n/useLanguage";
 import { LiquidChromeScene } from "../Hero/LiquidChromeScene";
+import irisPreview from "../../assets/download.png";
 import {
   SkillsSection,
   SkillsInner,
@@ -138,14 +139,23 @@ export function Skills() {
             </HonorableStack>
             <HonorableModelNote>{s.honorableModelNote}</HonorableModelNote>
           </HonorableCopy>
-          <HonorableVisual role="img" aria-label={s.honorableImagePending}>
+          <HonorableVisual role="img" aria-label={s.honorableImageAlt}>
             <span className="preview-frame" aria-hidden="true">
-              <span className="preview-topbar"><i /><i /><i /><b>{s.honorableWindowLabel}</b></span>
-              <span className="preview-empty"><BrainCircuit size={30} strokeWidth={1.2} /></span>
+              <span className="preview-topbar">
+                <i /><i /><i /><b>{s.honorableWindowLabel}</b>
+              </span>
+              <img
+                className="preview-image"
+                src={irisPreview}
+                alt=""
+                width={2048}
+                height={1229}
+                loading="lazy"
+                decoding="async"
+              />
             </span>
             <span className="visual-label">{s.honorableImageLabel}</span>
-            <span className="visual-pending">{s.honorableImagePending}</span>
-            <span className="visual-hint">{s.honorableImageHint}</span>
+            <span className="visual-pending">{s.honorableImageCaption}</span>
           </HonorableVisual>
           <HonorableDetails>
             <HonorableDetail>
