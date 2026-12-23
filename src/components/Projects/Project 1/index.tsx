@@ -26,7 +26,6 @@ import {
   MobileParallax,
 } from "../projectStyles";
 
-import projeto1 from "../../../assets/projeto1.png";
 import { useLanguage } from "../../../i18n/useLanguage";
 import { useProjectMotion } from "../useProjectMotion";
 
@@ -39,7 +38,7 @@ export function Project1() {
   return (
     <ProjectContainer
       ref={rootRef}
-      data-project="mbruno"
+      data-project="rota"
       data-revealed={isVisible}
     >
       <ProjectLabel>{project.number}</ProjectLabel>
@@ -92,7 +91,7 @@ export function Project1() {
             </BrowserBar>
             <BrowserScreen>
               <BrowserImage
-                src={projeto1}
+                src="/rota-desktop.png"
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -101,16 +100,16 @@ export function Project1() {
           </BrowserWindow>
           <FloatingPhone>
             <FloatingScreen>
-              <img src={projeto1} alt="" loading="lazy" decoding="async" />
+              <img src="/rota-mobile.png" alt="" loading="lazy" decoding="async" />
             </FloatingScreen>
           </FloatingPhone>
         </DesktopComposition>
         <MobileComposition aria-hidden="true">
           <MobileDesktop>
-            <img src={projeto1} alt="" loading="lazy" decoding="async" />
+            <img src="/rota-desktop.png" alt="" loading="lazy" decoding="async" />
           </MobileDesktop>
           <MobilePhone>
-            <img src={projeto1} alt="" loading="lazy" decoding="async" />
+            <img src="/rota-mobile.png" alt="" loading="lazy" decoding="async" />
           </MobilePhone>
           <MobileParallax />
         </MobileComposition>
