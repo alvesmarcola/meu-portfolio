@@ -1,8 +1,7 @@
+import rotaMobileShowcase from "../../assets/project1-img.jpeg";
 import { useLanguage } from "../../i18n/useLanguage";
 import { ScrollReveal } from "../ScrollReveal";
-import mbrunoDesktop from "../../assets/projeto1.png";
-import mbrunoMobile from "../../assets/mbruno-showcase.png";
-import { ProjectShowcase } from "./ProjectShowcase";
+import { ProjectCaseStudy } from "./ProjectCaseStudy";
 import {
   ProjectsInner,
   ProjectsList,
@@ -33,76 +32,61 @@ export function Projects() {
         </ScrollReveal>
 
         <ProjectsList>
-          <ScrollReveal>
-            <ProjectShowcase
-              number={rota.number}
-              name={rota.name}
-              category={rota.category}
-              categoryLabel={projects.categoryTitle}
-              type={rota.type}
-              highlight={rota.features[0]}
-              description={rota.description}
-              highlights={rota.features.slice(1)}
-              highlightsLabel={projects.featuresTitle}
-              activity={[]}
-              activityLabel={projects.activityTitle}
-              technologies={rota.tools}
-              technologiesLabel={projects.technologiesTitle}
-              technologiesFallback={projects.technologiesNotListed}
-              projectLabel={projects.label}
-              projectLinkLabel={projects.viewProject}
-              link={rota.link}
-              linkLabel={projects.viewProject}
-              imageAlt={rota.alt}
-              desktopImage={{
-                src: rotaDesktop,
-                width: 1899,
-                height: 879,
-                fit: "contain",
-              }}
-              mobileImage={{
-                src: rotaMobile,
-                width: 430,
-                height: 858,
-                fit: "contain",
-              }}
-              alignment="right"
-              direction="left"
-              mobileFocus
-              motionIntensity={0.55}
-              desktopPendingLabel={projects.desktopPending}
-            />
-          </ScrollReveal>
+          <ProjectCaseStudy
+            id="rota"
+            name={rota.name}
+            pitch={rota.pitch}
+            description={rota.description}
+            link={rota.link}
+            imageAlt={rota.alt}
+            section1Marker={rota.section1Marker}
+            specs={rota.specs}
+            section2Marker={rota.section2Marker}
+            ideaHeading={rota.ideaHeading}
+            ideaBody={rota.ideaBody}
+            pillars={rota.pillars}
+            section3Marker={rota.section3Marker}
+            careHeading={rota.careHeading}
+            careBody={rota.careBody}
+            liveCtaLabel={rota.liveCtaLabel}
+            liveBadge={projects.liveBadge}
+            privateRepoNote={projects.privateRepoNote}
+            authorStampLabel={projects.authorStampLabel}
+            desktopImageSrc={rotaDesktop}
+            mobileImageSrc={rotaMobile}
+            mobileFrameMode="phone"
+            mobileShowcaseSrc={rotaMobileShowcase}
+            mobileShowcaseAlt="Showcase isométrico em smartphones das telas mobile do aplicativo Rota"
+            mobileShowcaseCaption={rota.mobileShowcaseCaption}
+            tabletFocus="50% 84%"
+            tabletZoom={1.52}
+            previewLabels={rota.previewLabels}
+          />
 
-          <ScrollReveal delay={100}>
-            <ProjectShowcase
-              number={mbruno.number}
-              name={mbruno.name}
-              category={mbruno.category}
-              categoryLabel={projects.categoryTitle}
-              type={mbruno.type}
-              highlight={mbruno.features[0]}
-              description={mbruno.description}
-              highlights={mbruno.features.slice(1)}
-              highlightsLabel={projects.featuresTitle}
-              activity={mbruno.tools}
-              activityLabel={projects.activityTitle}
-              technologies={[]}
-              technologiesLabel={projects.technologiesTitle}
-              technologiesFallback={projects.technologiesNotListed}
-              projectLabel={projects.label}
-              projectLinkLabel={projects.viewProject}
-              link={mbruno.link}
-              linkLabel={projects.viewProject}
-              imageAlt={mbruno.alt}
-              desktopImage={{ src: mbrunoDesktop, width: 1824, height: 857 }}
-              mobileImage={{ src: mbrunoMobile, width: 1200, height: 800 }}
-              alignment="left"
-              direction="right"
-              motionIntensity={0.7}
-              desktopPendingLabel={projects.desktopPending}
-            />
-          </ScrollReveal>
+          <ProjectCaseStudy
+            id="nova-saas-b2c"
+            name={mbruno.name}
+            pitch={mbruno.pitch}
+            description={mbruno.description}
+            link={mbruno.link}
+            imageAlt={mbruno.alt}
+            section1Marker={mbruno.section1Marker}
+            specs={mbruno.specs}
+            section2Marker={mbruno.section2Marker}
+            ideaHeading={mbruno.ideaHeading}
+            ideaBody={mbruno.ideaBody}
+            pillars={mbruno.pillars}
+            section3Marker={mbruno.section3Marker}
+            careHeading={mbruno.careHeading}
+            careBody={mbruno.careBody}
+            liveCtaLabel={mbruno.liveCtaLabel}
+            liveBadge={projects.liveBadge}
+            privateRepoNote={projects.privateRepoNote}
+            authorStampLabel={projects.authorStampLabel}
+            previewPlaceholder={mbruno.previewPlaceholder}
+            placeholderStatus={mbruno.placeholderStatus}
+            previewLabels={mbruno.previewLabels}
+          />
         </ProjectsList>
       </ProjectsInner>
     </ProjectsSection>

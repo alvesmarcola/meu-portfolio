@@ -21,7 +21,7 @@ export function Navbar() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const sections = ["projetos", "sobre", "habilidades", "curriculo", "contato"]
+    const sections = ["projetos", "biografia", "skills", "curriculo", "contato"]
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => Boolean(section));
     const updateScroll = () => {
@@ -70,11 +70,11 @@ export function Navbar() {
             <span className="mono">[ 01 ]</span>
             {n.projects}
           </NavLink>
-          <NavLink href="#sobre" $active={activeSection === "sobre"} aria-current={activeSection === "sobre" ? "location" : undefined} onClick={closeMenu}>
+          <NavLink href="#biografia" $active={activeSection === "biografia"} aria-current={activeSection === "biografia" ? "location" : undefined} onClick={closeMenu}>
             <span className="mono">[ 02 ]</span>
             {n.about}
           </NavLink>
-          <NavLink href="#habilidades" $active={activeSection === "habilidades"} aria-current={activeSection === "habilidades" ? "location" : undefined} onClick={closeMenu}>
+          <NavLink href="#skills" $active={activeSection === "skills"} aria-current={activeSection === "skills" ? "location" : undefined} onClick={closeMenu}>
             <span className="mono">[ 03 ]</span>
             {n.skills}
           </NavLink>

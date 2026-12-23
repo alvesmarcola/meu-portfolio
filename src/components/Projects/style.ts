@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
 export const ProjectsSection = styled.section`
+  scroll-margin-top: 88px;
   position: relative;
   isolation: isolate;
   width: 100%;

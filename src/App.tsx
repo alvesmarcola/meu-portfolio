@@ -2,15 +2,16 @@ import "./App.css";
 
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
+import { TableOfContents } from "./components/TableOfContents";
 import { Projects } from "./components/Projects";
 import { About } from "./components/About";
-import { Skills } from "./components/Skills";
 import { Resume } from "./components/Resume";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { InfiniteMarquee } from "./components/Marquee";
 import { useLanguage } from "./i18n/useLanguage";
 import { ScrollReveal } from "./components/ScrollReveal";
+import { EngineeringDossiers } from "./components/EngineeringDossiers";
 
 function App() {
   const { t } = useLanguage();
@@ -29,12 +30,14 @@ function App() {
           label={heroLabel}
           separator={separator}
         />
-        <Projects />
+        <ScrollReveal>
+          <TableOfContents />
+        </ScrollReveal>
         <ScrollReveal>
           <About />
         </ScrollReveal>
-        <Skills />
-        <Resume />
+        <EngineeringDossiers />
+        <Projects />
         <InfiniteMarquee
           items={closingItems}
           direction="left"
@@ -42,6 +45,7 @@ function App() {
           label={closingLabel}
           separator={separator}
         />
+        <Resume />
         <ScrollReveal>
           <Contact />
         </ScrollReveal>

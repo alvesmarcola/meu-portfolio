@@ -1,21 +1,20 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { useLanguage } from "../../i18n/useLanguage";
+import { HeroDiorama3D } from "./HeroDiorama3D";
 import {
-  HeroSection,
-  HeroInner,
-  TopMeta,
-  HeroMain,
-  SubHeading,
-  MainTitle,
-  HeroDescription,
   ButtonGroup,
+  DioramaWrapper,
+  Eyebrow,
+  HeroComplement,
+  HeroCopyBlock,
+  HeroInner,
+  HeroSection,
+  HeroSubtitle,
+  MainTitle,
+  MetaStrip,
   PrimaryButton,
   SecondaryButton,
-  BottomMeta,
-  MetaBlock,
-  LiquidChromeLayer,
 } from "./style";
-import { LiquidChromeScene } from "./LiquidChromeScene";
 
 export function Hero() {
   const { t } = useLanguage();
@@ -23,50 +22,55 @@ export function Hero() {
 
   return (
     <HeroSection id="inicio">
-      <LiquidChromeLayer>
-        <LiquidChromeScene hint={h.chromeHint} />
-      </LiquidChromeLayer>
       <HeroInner>
-        {/* Top Architectural Metadata Strip */}
-        <TopMeta>
-          <span>{h.label}</span>
-          <span className="location">{h.location}</span>
-          <span className="status">{h.status}</span>
-        </TopMeta>
-
-        {/* Center Presentation & Standout Typography */}
-        <HeroMain>
-          <SubHeading>{h.name} — PORTFOLIO</SubHeading>
+        <HeroCopyBlock>
+          <Eyebrow>{h.eyebrow}</Eyebrow>
 
           <MainTitle>
-            {h.titleLine1} <br />
-            <span className="light">{h.titleLine2}</span>
+            {h.firstName} <span className="accent">{h.lastName}</span>
           </MainTitle>
 
-          <HeroDescription>{h.description}</HeroDescription>
+          <HeroSubtitle>{h.subtitle}</HeroSubtitle>
+          <HeroComplement>{h.complement}</HeroComplement>
 
           <ButtonGroup>
             <PrimaryButton href="#projetos">
               <span>{h.ctaProjects}</span>
-              <ArrowDown size={16} />
+              <ArrowRight size={16} aria-hidden="true" />
             </PrimaryButton>
 
-            <SecondaryButton href="#contato">
-              <span>{h.ctaContact}</span>
-              <ArrowUpRight size={16} />
+            <SecondaryButton href="#curriculo">
+              <span>{h.ctaResume}</span>
+              <FileText size={15} aria-hidden="true" />
             </SecondaryButton>
           </ButtonGroup>
-        </HeroMain>
 
-        {/* Bottom Metadata Coordinates */}
-        <BottomMeta>
-          {h.metaItems.map((item, index) => (
-            <MetaBlock key={index}>
-              <span className="label">{item.label}</span>
-              <span className="value">{item.value}</span>
-            </MetaBlock>
-          ))}
-        </BottomMeta>
+          <MetaStrip>
+            <span className="meta-item">
+              <span className="spark" aria-hidden="true">
+                ✦
+              </span>
+              <span>{h.location}</span>
+            </span>
+
+            <span className="divider" aria-hidden="true">
+              |
+            </span>
+
+            <span className="meta-item">
+              <span>{h.status}</span>
+              <span className="status-dot" aria-hidden="true" />
+            </span>
+          </MetaStrip>
+        </HeroCopyBlock>
+
+        <DioramaWrapper>
+          <HeroDiorama3D
+            caption={h.dioramaCaption}
+            resetLabel={h.resetAngleLabel}
+            fallbackAlt={h.dioramaFallbackAlt}
+          />
+        </DioramaWrapper>
       </HeroInner>
     </HeroSection>
   );

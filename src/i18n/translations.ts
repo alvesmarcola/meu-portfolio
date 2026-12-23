@@ -6,8 +6,8 @@ export type Lang = "pt" | "en";
 
 const pt = {
   meta: {
-    title: "Marco Alves — Desenvolvedor Frontend & Digital Designer",
-    description: "Portfólio de Marco Alves, desenvolvedor frontend e designer digital. Projetos em React, interfaces web, UX/UI e experiências digitais interativas.",
+    title: "Marco Alves — Desenvolvedor Frontend",
+    description: "Portfólio de Marco Alves, desenvolvedor frontend. Projetos web, experiências digitais e criativos para social media.",
     htmlLang: "pt-BR",
     ogLocale: "pt_BR",
   },
@@ -28,23 +28,49 @@ const pt = {
   },
 
   hero: {
-    label: "00 / INTRODUÇÃO",
-    location: "BRASIL — 2026",
-    status: "DISPONÍVEL PARA PROJETOS",
-    chromeHint: "MOVA O CURSOR · ARRASTE",
-    name: "MARCO ALVES",
-    titleLine1: "DESENVOLVEDOR FRONTEND",
-    titleLine2: "& EXPERIÊNCIAS DIGITAIS",
-    description:
-      "Desenvolvedor especializado em interfaces modernas, design digital e construção de experiências web funcionais, intuitivas e esteticamente precisas.",
-    ctaProjects: "Conhecer projetos",
-    ctaContact: "Entrar em contato",
-    metaItems: [
-      { label: "FOCO", value: "UI/UX & Front-End" },
-      { label: "STACK", value: "React • TypeScript • Next.js" },
-      { label: "VIVÊNCIA", value: "E-commerce & Web Apps" },
-      { label: "BASE", value: "Nova Petrópolis — RS" },
-    ],
+    eyebrow: "01 // ENGENHARIA DE SOFTWARE & PRODUTO",
+    firstName: "Marco",
+    lastName: "Alves",
+    subtitle:
+      "Desenvolvedor Full-Stack focado em produtos digitais e engenharia de software sólida.",
+    complement:
+      "Construindo aplicações web completas, interfaces responsivas e automações práticas de ponta a ponta.",
+    ctaProjects: "Explorar Projetos",
+    ctaResume: "Ver Currículo",
+    location: "Nova Petrópolis, RS • Brasil",
+    status: "Disponível para projetos",
+    dioramaCaption: "360° LIVRE · ARRASTE PARA GIRAR",
+    resetAngleLabel: "Resetar ângulo",
+    dioramaFallbackAlt:
+      "Diorama 3D isométrico do espaço de trabalho de Marco Alves com notebook, monitor e café",
+  },
+
+  tableOfContents: {
+    sectionTag: "SUMÁRIO · TABLE OF CONTENTS",
+    title: "Índice",
+    subtitle: "Selecione uma pasta para ir direto ao estudo de caso ou explorar as seções do portfólio.",
+    wipBadge: "Em breve",
+    labBadge: "Lab · Externo",
+    folders: {
+      rota: {
+        number: "01",
+        title: "Rota",
+        subtitle: "SaaS • Logística & Rotas",
+        ariaLabel: "Ir para o projeto 01: Rota",
+      },
+      upcoming: {
+        number: "02",
+        title: "Nova SaaS B2C",
+        subtitle: "Em desenvolvimento • Assinatura",
+        ariaLabel: "Ir para o slot 02 da seção de projetos",
+      },
+      lab: {
+        number: "03",
+        title: "Código & Lab",
+        subtitle: "GitHub • Repositórios",
+        ariaLabel: "Abrir perfil do GitHub de Marco Alves em nova aba",
+      },
+    },
   },
 
   projects: {
@@ -63,13 +89,18 @@ const pt = {
     technologiesTitle: "TECNOLOGIAS",
     technologiesNotListed: "Não especificadas no cadastro atual",
     desktopPending: "Captura real pendente",
+    liveBadge: "ONLINE",
+    privateRepoNote: "Código-fonte privado",
+    authorStampLabel: "Selo de autoria · Marco",
     project1: {
       number: "01",
-      name: "Rota — Plataforma de Viagens e Roteiros Inteligentes",
-      type: "Micro SaaS autoral · B2C & B2B",
+      shortName: "Rota",
+      name: "Rota",
+      type: "SaaS Web / Mobile (B2C & B2B)",
       category: "Micro SaaS • Plataforma de Viagens (B2C & B2B)",
+      pitch: "Planejamento inteligente de viagens que conecta viajantes e agências em um único ecossistema.",
       description:
-        "Micro SaaS desenvolvida de ponta a ponta para transformar o planejamento de viagens. A Rota conecta viajantes e agências de turismo em um único ecossistema: permite descobrir destinos (Atlas), estruturar roteiros passo a passo, organizar conexões e transportes, além de oferecer ferramentas dedicadas e demonstração comercial para agências de viagens.",
+        "Micro SaaS desenvolvida de ponta a ponta para transformar a organização de viagens. A Rota reúne descoberta de destinos no Atlas, estruturação guiada de roteiros, logística de conexões e transportes, além de uma demonstração comercial dedicada para agências de turismo.",
       features: [
         "Planejamento estruturado de roteiros (destino, conexões e logística de transporte)",
         "Módulo Atlas para explorar destinos e acessar ferramentas de apoio ao viajante",
@@ -79,22 +110,113 @@ const pt = {
       tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
       link: "https://rota-viagens-marco.vercel.app/",
       alt: "Rota — plataforma de viagens e roteiros inteligentes, desktop e mobile",
+      section1Marker: "[1] Rota",
+      specs: [
+        { label: "Tipo", value: "SaaS Web / Mobile (B2C & B2B)" },
+        { label: "Stack", value: "Next.js, React, TypeScript, Tailwind CSS" },
+        { label: "Arquitetura", value: "App Router, Módulo Atlas e Fluxo B2B para Agências" },
+        { label: "Escopo", value: "Engenharia Full-Stack e Deploy (Vercel)" },
+        { label: "Status", value: "Em produção • Repositório privado", isStatus: true },
+      ],
+      section2Marker: "[2] Tese, Fluxo & Solução",
+      ideaHeading: "Como nasceu a ideia",
+      ideaBody:
+        "Montar um roteiro completo costuma exigir dezenas de abas abertas, planilhas soltas e retrabalho para agências. A Rota nasceu para concentrar tudo em um fluxo claro: escolher o destino no Atlas, organizar conexões e transportes em etapas objetivas e entregar uma vitrine interativa pronta para conversão B2C e B2B.",
+      pillars: [
+        {
+          icon: "route",
+          title: "Roteiros Guiados",
+          description: "Etapas claras para destino, conexões e transporte sem atrito visual.",
+        },
+        {
+          icon: "compass",
+          title: "Módulo Atlas",
+          description: "Exploração curada de destinos com ferramentas práticas para o viajante.",
+        },
+        {
+          icon: "building",
+          title: "Fluxo B2B Agências",
+          description: "Demonstração dedicada para agências estruturarem viagens comerciais.",
+        },
+      ],
+      section3Marker: "[3] Cuidados & Prontidão",
+      careHeading: "Segurança, privacidade e foco no usuário",
+      careBody:
+        "Construída pensando em quem planeja no dia a dia: dados tratados com respeito às diretrizes da LGPD, preferências de viagem isoladas com clareza, validação consistente nas rotas da aplicação e interface estável para rodar liso tanto no desktop quanto no celular.",
+      liveCtaLabel: "Acessar Rota Live",
+      previewLabels: {
+        phone: "Fluxo Mobile · Viajante",
+        desktop: "Plataforma Principal",
+        tablet: "Painel de Roteiro · Lisboa",
+        mobile: "Responsivo Real",
+      },
+      mobileShowcaseCaption: {
+        tag: "INTERFACE MOBILE",
+        description: "Planejamento de roteiros, mapa interativo, documentos de viagem e tradutor de bolso.",
+      },
     },
     project2: {
       number: "02",
-      name: "MBruno Seguros",
-      type: "WEBSITE",
-      category: "WEBSITE INSTITUCIONAL & SIMULAÇÃO",
+      shortName: "Nova SaaS B2C",
+      name: "Nova SaaS B2C",
+      type: "SaaS B2C por assinatura",
+      category: "CAPTAÇÃO ORGÂNICA & ASSINATURA",
+      pitch: "Um produto digital em desenvolvimento, pensado para transformar descoberta orgânica em crescimento recorrente.",
       description:
-        "Plataforma desenvolvida para corretora de seguros com foco na clareza da identidade visual, usabilidade da interface, facilidade para simulação de seguros e direcionamento ágil para atendimento direto.",
+        "Este espaço está reservado para a próxima SaaS B2C: uma experiência de assinatura com foco em captação orgânica. A estrutura do estudo de caso já está pronta para receber conteúdo, telas e resultados do lançamento.",
       features: [
-        "Simulação de seguros",
-        "Identidade visual moderna",
-        "Atendimento via WhatsApp",
+        "Aquisição orgânica como parte central da experiência",
+        "Jornada de descoberta, ativação e assinatura",
+        "Interface mobile-first orientada a produto",
       ],
-      tools: ["UI Design", "Front-end", "Design Responsivo", "UX/UI"],
-      link: "https://corretora-mbruno.vercel.app/",
-      alt: "Projeto MBruno Seguros",
+      tools: ["Stack do produto a definir"],
+      link: "#nova-saas-b2c",
+      alt: "Prévia reservada para a nova SaaS B2C",
+      section1Marker: "[1] Nova SaaS B2C",
+      specs: [
+        { label: "Tipo", value: "SaaS B2C por assinatura" },
+        { label: "Stack", value: "A definir para o produto" },
+        { label: "Arquitetura", value: "Captação orgânica, ativação e recorrência" },
+        { label: "Escopo", value: "Produto e engenharia full-stack" },
+        { label: "Status", value: "Em desenvolvimento • slot reservado" },
+      ],
+      section2Marker: "[2] Tese, Fluxo & Solução",
+      ideaHeading: "Um produto em preparação",
+      ideaBody:
+        "A proposta é construir uma SaaS B2C que conecte conteúdo orgânico a uma jornada clara de descoberta e assinatura. Os detalhes do problema, do fluxo e da solução serão apresentados quando o produto estiver pronto para lançamento.",
+      pillars: [
+        {
+          icon: "compass",
+          title: "Descoberta orgânica",
+          description: "Conteúdo e experiência preparados para atrair pessoas com intenção real.",
+        },
+        {
+          icon: "route",
+          title: "Ativação simples",
+          description: "Uma jornada objetiva para levar da primeira visita ao valor do produto.",
+        },
+        {
+          icon: "sliders",
+          title: "Assinatura B2C",
+          description: "Estrutura recorrente a ser detalhada junto com o lançamento.",
+        },
+      ],
+      section3Marker: "[3] Cuidados & Prontidão",
+      careHeading: "Estrutura reservada para o lançamento",
+      careBody:
+        "Privacidade, segurança, estabilidade e uma experiência clara farão parte da preparação do produto. Os detalhes técnicos e as telas reais serão publicados quando a SaaS estiver pronta.",
+      liveCtaLabel: "Em desenvolvimento",
+      previewLabels: {
+        phone: "Prévia mobile reservada",
+        desktop: "Prévia da plataforma",
+        tablet: "Painel em desenvolvimento",
+        mobile: "Experiência mobile em breve",
+      },
+      previewPlaceholder: {
+        label: "Slot reservado",
+        description: "Captação orgânica • assinatura B2C",
+      },
+      placeholderStatus: "Conteúdo e telas chegam no lançamento",
     },
   },
 
@@ -105,14 +227,14 @@ const pt = {
     baseTitle: "BASE",
     baseText: "Brasil — 2026",
     skills: ["LANDING PAGES", "CRIATIVOS", "TRÁFEGO PAGO", "SITES 3D"],
-    sectionTag: "02 / SOBRE MIM",
+    sectionTag: "BIOGRAFIA & REPERTÓRIO",
     title: ["EU CRIO", "EXPERIÊNCIAS", "DIGITAIS."],
-    titleLine1: "INTERFACES PRECISAS,",
-    titleLine2: "EXPERIÊNCIAS QUE CONVERTEM.",
+    titleLine1: "PESSOAS NO CENTRO,",
+    titleLine2: "TECNOLOGIA COM PROPÓSITO.",
     description:
-      "Desenvolvedor Full-Stack focado em produtos digitais rápidos, com experiência do usuário intencional e engenharia de software sólida.",
+      "Desenvolvedor Full-Stack focado em produtos digitais rápidos e engenharia de software sólida.",
     paragraph1:
-      "Desenvolvedor Full-Stack focado em construir produtos digitais rápidos, com experiência do usuário intencional e arquitetura sólida.",
+      "Desenvolvedor Full-Stack focado em construir produtos digitais rápidos e arquitetura sólida.",
     paragraph2:
       "Utilizo a Inteligência Artificial para acelerar entregas, nunca como substituta do domínio técnico — minha base vem da prática de programação anterior à popularização dessas ferramentas. Criar uma interface bonita em minutos ficou fácil; o diferencial está em entregar sistemas seguros, realmente responsivos e sem falhas ocultas que comprometem projetos feitos sem engenharia.",
     comparison: {
@@ -125,33 +247,27 @@ const pt = {
         items: [
           {
             title: "Chaves e credenciais expostas",
-            description:
-              "README e arquivos .env podem acabar versionados com strings de conexão, chaves e segredos em texto puro; tokens privados no front-end ficam visíveis pelo DevTools.",
+            description: "Secrets e tokens vazados no código-fonte ou client-side.",
           },
           {
             title: "Rotas e painéis sem proteção",
-            description:
-              "Caminhos previsíveis como /admin, sem validação de sessão e autorização no servidor, facilitam o acesso indevido a áreas administrativas.",
+            description: "Caminhos vulneráveis e falta de autorização no servidor.",
           },
           {
             title: "Banco de dados sem isolamento",
-            description:
-              "RLS ausente ou permissiva e queries sem parametrização podem expor dados entre usuários e abrir espaço para SQL injection e falhas de autorização como IDOR.",
+            description: "Falta de permissões granulares e vulnerabilidade a injeções.",
           },
           {
             title: "Validação só no navegador",
-            description:
-              "Regras de negócio e preços confiados apenas à interface podem ser contornados com requisições diretas à API.",
+            description: "Regras de negócio contornáveis por requisições diretas.",
           },
           {
             title: "APIs e webhooks abertos",
-            description:
-              "Sem rate limiting, endpoints ficam sujeitos a abuso; webhooks sem validação de assinatura podem aceitar eventos falsificados.",
+            description: "Falta de rate limiting e endpoints expostos a abusos.",
           },
           {
             title: "Mobile quebrado e visual de template",
-            description:
-              "Larguras fixas e falta de testes em dispositivos reais causam overflow horizontal, botões cortados e interfaces genéricas.",
+            description: "Quebras de layout e falhas de usabilidade em smartphones.",
           },
         ],
       },
@@ -161,33 +277,27 @@ const pt = {
         items: [
           {
             title: "Gestão estrita de segredos",
-            description:
-              "Credenciais fora da documentação e do código-fonte, variáveis de ambiente isoladas no servidor e .gitignore revisado.",
+            description: "Variáveis de ambiente isoladas e segredos protegidos fora do código-fonte.",
           },
           {
             title: "Controle de acesso rigoroso",
-            description:
-              "Autenticação e autorização verificadas no backend, middlewares de proteção e áreas administrativas isoladas.",
+            description: "Middlewares de proteção e autorização rigorosa no backend.",
           },
           {
             title: "Banco de dados protegido",
-            description:
-              "Modelagem relacional clara, políticas de RLS adequadas, queries parametrizadas e permissões limitadas por usuário.",
+            description: "Modelagem relacional clara e permissões granulares por usuário.",
           },
           {
             title: "Validação no servidor e APIs seguras",
-            description:
-              "Regras de negócio verificadas no backend, rate limiting, CORS restrito e assinaturas de webhook validadas criptograficamente.",
+            description: "Regras validadas no backend, CORS restrito e webhooks seguros.",
           },
           {
             title: "Mobile-first e responsividade real",
-            description:
-              "Layout testado em telas estreitas, sem overflow horizontal, zoom indesejado em inputs ou componentes quebrados.",
+            description: "Layout fluido, sem overflow horizontal e com boa usabilidade mobile.",
           },
           {
             title: "Identidade própria e performance",
-            description:
-              "Design autoral, paginação e queries otimizadas para manter a experiência responsiva conforme o produto cresce.",
+            description: "Design autoral, paginação eficiente e carregamento otimizado.",
           },
         ],
       },
@@ -200,8 +310,8 @@ const pt = {
       },
       {
         number: "02",
-        title: "Experiência do Usuário (UX)",
-        desc: "Atenção meticulosa à navegação intuitiva, microinterações fluidas, acessibilidade e responsividade em qualquer dispositivo.",
+        title: "Desenvolvimento Front-end",
+        desc: "Implementação de interfaces responsivas, componentes reutilizáveis e interações funcionais em diferentes dispositivos.",
       },
       {
         number: "03",
@@ -212,61 +322,45 @@ const pt = {
   },
 
   skills: {
-    sectionTag: "03 / CAPACIDADES TÉCNICAS",
-    title: "Tecnologia, design e solução de ponta a ponta.",
-    subtitle:
-      "Desenvolvimento completo, interfaces de alto impacto e experiências digitais que unem desempenho, design e funcionalidade.",
-    technologiesLabel: "Tecnologias e ferramentas",
-    specialties: [
-      {
-        number: "01",
-        category: "Projetos Full Stack",
-        description: "Aplicações web desenvolvidas de ponta a ponta, da interface às integrações e à publicação.",
-        capabilities: ["Front-end e back-end", "APIs e integrações", "Bancos de dados", "Autenticação e painéis", "Infraestrutura e publicação"],
-        skills: ["React", "TypeScript", "Next.js", "JavaScript (ES6+)", "Node.js", "Supabase", "PostgreSQL", "APIs RESTful", "Mercado Pago", "Git & GitHub", "Vite", "Deploy Vercel", "Clean Code", "Otimização Web"],
-      },
-      {
-        number: "02",
-        category: "Landing Pages & Web Design",
-        description: "Sites e interfaces pensados para comunicar com clareza, responder bem em qualquer tela e facilitar cada interação.",
-        capabilities: ["Landing pages e sites institucionais", "UI/UX e design responsivo", "Animações e microinterações", "Usabilidade e conversão"],
-        skills: ["UI/UX Design", "Design Responsivo", "Styled Components", "Tailwind CSS", "HTML5 & CSS3", "Microinterações"],
-      },
-      {
-        number: "03",
-        category: "Experiências Interativas",
-        description: "Experimentos visuais e componentes interativos que exploram movimento, profundidade e tecnologias web atuais.",
-        capabilities: ["Interfaces dinâmicas", "Experiências tridimensionais", "Componentes interativos", "Experimentação visual"],
-        skills: ["React", "WebGL", "CSS3", "Sites 3D", "Animação de interface"],
-      },
+    sectionTag: "SKILLS & REPERTÓRIO",
+    title: "O que eu trago pra mesa",
+    buildTitle: "O que eu construo",
+    buildItems: [
+      { icon: "layers", label: "Aplicações Web & SaaS (B2C)" },
+      { icon: "smartphone", label: "Interfaces Responsivas (mobile-first)" },
+      { icon: "cpu", label: "Arquitetura enxuta & baixo custo" },
+      { icon: "sparkles", label: "Automação & fluxos com IA" },
+      { icon: "card", label: "E-commerce & pagamentos" },
     ],
-    honorableLabel: "MENÇÃO HONROSA / PROJETO EXPERIMENTAL",
-    honorableTitle: "IA Local — Assistente Inteligente",
-    honorableDescription: "Assistente pessoal que conversa com modelos servidos pelo Ollama local e consulta trechos dos arquivos escolhidos pelo usuário.",
-    honorableFeatureTitle: "FUNCIONALIDADES DISPONÍVEIS",
-    honorableFeatures: [
-      "Chat local com respostas em streaming e interrupção",
-      "Perfis de uso e seleção dos modelos reportados pelo Ollama",
-      "Biblioteca de documentos com busca local em até três trechos por consulta",
-      "Histórico local com importação e exportação em JSON",
+    stackTitle: "Stack & Ferramentas",
+    stackItems: [
+      { name: "Next.js / React", level: 92 },
+      { name: "TypeScript / JS", level: 90 },
+      { name: "Tailwind CSS", level: 92 },
+      { name: "Node.js / SQLite / PostgreSQL", level: 82 },
+      { name: "Python / Streamlit", level: 78 },
+      { name: "Git / Vercel / Cloudflare", level: 88 },
     ],
-    honorableExperimentTitle: "RECURSOS EXPERIMENTAIS",
-    honorableExperiments: [
-      "REA 6.7.0: análise estática de código selecionado, incluindo projetos JavaScript/Electron",
-      "Relatório PE local com metadados, seções, DLLs importadas e strings candidatas",
+    languagesTitle: "Idiomas",
+    languages: [
+      { name: "Português", level: "Nativo" },
+      { name: "Inglês", level: "Intermediário" },
+      { name: "Alemão", level: "Pouco contato" },
     ],
-    honorableLimitsTitle: "LIMITES E PENDÊNCIAS",
-    honorableLimits: [
-      "Análise nativa aprofundada de EXE/DLL depende de provedor compatível, indisponível no ambiente verificado",
-      "Não identifiquei um módulo de geração de templates de landing pages no código inspecionado",
+    otherTitle: "Outras Skills & Inspirações",
+    otherItems: [
+      "Visão de produto",
+      "Simplicidade & execução rápida",
+      "Atenção a detalhes",
+      "Resolução prática de problemas",
     ],
-    honorableStack: ["Interface · HTML / CSS / JavaScript", "Servidor · Node.js", "Runtime · Ollama local", "REA · 6.7.0", "Modelos · DeepSeek R1 / Qwen*"],
-    honorableModelNote: "*O catálogo de modelos é consultado em tempo de execução; a disponibilidade atual não foi confirmada porque o serviço local estava parado.",
-    honorableImageLabel: "APRESENTAÇÃO VISUAL",
-    honorableImageCaption: "Interface do assistente local Íris",
-    honorableImageAlt: "Captura de tela da interface do assistente Íris, com chat local e modelos Ollama",
-    honorableWindowLabel: "ÍRIS · IA LOCAL",
-    localLabel: "Execução local",
+    inspireTitle: "Fora da Tela",
+    inspireItems: [
+      "Esportes",
+      "Futebol & camisas retro/streetwear",
+      "Trilhas & mochilão",
+      "Jogos online",
+    ],
   },
 
   resume: {
@@ -277,33 +371,38 @@ const pt = {
     downloadButton: "Baixar currículo",
     viewButton: "Visualizar no navegador",
     badge: "PDF • Padrão ATS • Pronto para download",
-    infoText:
-      "Desenvolvedor Full-Stack e Gestor de Saas.",
+    infoText: "Desenvolvedor Full-Stack & Micro SaaS",
+    pdfLabel: "Currículo.pdf",
+    educationLabel: "Formação",
+    educationSub: "Base técnica & produto",
+    experienceLabel: "Experiência",
+    experienceSub: "Full-Stack • B2C & B2B",
+    folderStamp: "DOSSIÊ · MARCO ALVES",
+    folderHint: "Passe o cursor ou toque na maleta para puxar os documentos",
   },
 
   contact: {
     sectionTag: "05 / CONTATO",
-    titleLine1: "VAMOS CRIAR",
-    titleLine2: "ALGO MARCANTE?",
-    subtitle:
-      "Disponível para novos projetos, desenvolvimento de interfaces digitais e parcerias profissionais. Fique à vontade para me contatar.",
-    primaryButton: "Iniciar conversa no WhatsApp",
+    headline: "OBRIGADO POR CHEGAR ATÉ AQUI",
+    editorialBridge: "e não deixe de",
+    callout: "ENTRAR EM CONTATO",
+    nokiaAlt: "Ilustração retrô em estilo editorial do celular Nokia 3310",
     email: "alvesbmarco@gmail.com",
-    whatsapp: "+55 (54) 99705-3527",
-    whatsappLink: "https://wa.me/54997053527",
-    linkedin: "linkedin.com/in/omarcoalvess",
-    linkedinLink: "https://linkedin.com/in/omarcoalvess",
+    emailLabel: "E-mail",
+    copyButton: "Copiar",
+    copiedFeedback: "Copiado!",
+    linkedin: "www.linkedin.com/in/omarcolvess",
+    linkedinLink: "https://www.linkedin.com/in/omarcolvess",
+    linkedinLabel: "LinkedIn",
     github: "github.com/alvesmarcola",
     githubLink: "https://github.com/alvesmarcola",
-    location: "Nova Petrópolis — RS, Brasil",
-    emailLabel: "E-mail",
-    linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
-    baseLabel: "Base",
-    whatsappAriaLabel: "Iniciar conversa no WhatsApp",
+    availabilityNote: "Aberto para projetos, parcerias técnicas e oportunidades Full-Stack.",
+    location: "Nova Petrópolis, RS • Brasil",
+    emailAriaPrefix: "Enviar e-mail para",
+    copyEmailAriaLabel: "Copiar endereço de e-mail alvesbmarco@gmail.com",
     linkedinAriaLabel: "Perfil de Marco Alves no LinkedIn",
     githubAriaLabel: "Perfil de Marco Alves no GitHub",
-    emailAriaPrefix: "Enviar e-mail para",
   },
 
   footer: {
@@ -340,7 +439,7 @@ const pt = {
   ],
 
   marquees: {
-    heroItems: ["Desenvolvimento Front-end", "UI/UX Design", "Sites 3D", "Criativos Digitais", "Desenvolvimento Web", "Experiências Interativas"],
+    heroItems: ["Desenvolvimento Front-end", "Sites 3D", "Desenvolvimento Web", "Social Media", "Criativos Digitais", "Experiências Interativas"],
     closingItems: ["Criatividade", "Tecnologia", "Design", "Desenvolvimento", "Inovação", "Experiências Digitais"],
     heroLabel: "Especialidades",
     closingLabel: "Criatividade e tecnologia",
@@ -373,7 +472,7 @@ const pt = {
     label: "05 — COMEÇAR UMA PARCERIA",
     tagline: "VAMOS TRABALHAR",
     title: ["Tem um", "projeto", "em mente?"],
-    text: "Landing pages, experiências digitais e interfaces pensadas para transformar ideias em projetos visualmente marcantes.",
+    text: "Landing pages, experiências digitais e criativos pontuais para social media, com desenvolvimento visualmente marcante.",
     button: "INICIAR UM PROJETO",
   },
 };
@@ -382,8 +481,8 @@ export type Dict = typeof pt;
 
 const en: Dict = {
   meta: {
-    title: "Marco Alves — Frontend Developer & Digital Designer",
-    description: "Portfolio of Marco Alves, frontend developer and digital designer. Selected work in React, web interfaces, UX/UI and interactive digital experiences.",
+    title: "Marco Alves — Frontend Developer",
+    description: "Portfolio of Marco Alves, frontend developer. Web projects, digital experiences, and creative assets for social media.",
     htmlLang: "en",
     ogLocale: "en_US",
   },
@@ -404,23 +503,49 @@ const en: Dict = {
   },
 
   hero: {
-    label: "00 / INTRODUCTION",
-    location: "BRAZIL — 2026",
-    status: "AVAILABLE FOR WORK",
-    chromeHint: "MOVE CURSOR · DRAG",
-    name: "MARCO ALVES",
-    titleLine1: "FRONTEND DEVELOPER",
-    titleLine2: "& DIGITAL EXPERIENCES",
-    description:
-      "Developer specializing in modern interfaces, digital design, and building functional, intuitive, and aesthetically precise web experiences.",
-    ctaProjects: "Explore projects",
-    ctaContact: "Get in touch",
-    metaItems: [
-      { label: "FOCUS", value: "UI/UX & Front-End" },
-      { label: "STACK", value: "React • TypeScript • Next.js" },
-      { label: "BACKGROUND", value: "E-commerce & Web Apps" },
-      { label: "BASE", value: "Nova Petrópolis — Brazil" },
-    ],
+    eyebrow: "01 // SOFTWARE ENGINEERING & PRODUCT",
+    firstName: "Marco",
+    lastName: "Alves",
+    subtitle:
+      "Full-Stack Developer focused on digital products and solid software engineering.",
+    complement:
+      "Building complete web applications, responsive interfaces, and practical end-to-end automations.",
+    ctaProjects: "Explore Projects",
+    ctaResume: "View Resume",
+    location: "Nova Petrópolis, RS • Brazil",
+    status: "Available for projects",
+    dioramaCaption: "FREE 360° · DRAG TO ROTATE",
+    resetAngleLabel: "Reset angle",
+    dioramaFallbackAlt:
+      "Isometric 3D workspace diorama of Marco Alves with laptop, monitor, and coffee",
+  },
+
+  tableOfContents: {
+    sectionTag: "TABLE OF CONTENTS",
+    title: "Index",
+    subtitle: "Select a folder to jump to a case study or explore the portfolio sections.",
+    wipBadge: "Soon",
+    labBadge: "Lab · External",
+    folders: {
+      rota: {
+        number: "01",
+        title: "Rota",
+        subtitle: "SaaS • Logistics & Routes",
+        ariaLabel: "Jump to project 01: Rota",
+      },
+      upcoming: {
+        number: "02",
+        title: "New B2C SaaS",
+        subtitle: "In development • Subscription",
+        ariaLabel: "Jump to slot 02 in the projects section",
+      },
+      lab: {
+        number: "03",
+        title: "Code & Lab",
+        subtitle: "GitHub • Repositories",
+        ariaLabel: "Open Marco Alves GitHub profile in a new tab",
+      },
+    },
   },
 
   projects: {
@@ -439,13 +564,18 @@ const en: Dict = {
     technologiesTitle: "TECHNOLOGIES",
     technologiesNotListed: "Not specified in the current project details",
     desktopPending: "Real desktop capture needed",
+    liveBadge: "LIVE",
+    privateRepoNote: "Private repository",
+    authorStampLabel: "Authored by Marco",
     project1: {
       number: "01",
-      name: "Rota — Travel and Smart Itinerary Platform",
-      type: "Independent Micro SaaS · B2C & B2B",
+      shortName: "Rota",
+      name: "Rota",
+      type: "Web / Mobile SaaS (B2C & B2B)",
       category: "Micro SaaS • Travel Platform (B2C & B2B)",
+      pitch: "Smart travel planning connecting travelers and tourism agencies inside a single ecosystem.",
       description:
-        "An end-to-end Micro SaaS built to transform travel planning. Rota connects travelers and travel agencies in one ecosystem: discover destinations with Atlas, structure itineraries step by step, organize connections and transport, and access dedicated tools and a commercial demo for travel agencies.",
+        "An end-to-end Micro SaaS built to transform how trips are organized. Rota combines destination discovery in Atlas, guided itinerary structuring, connection and transport logistics, and a dedicated commercial demo for travel agencies.",
       features: [
         "Structured itinerary planning for destinations, connections, and transport logistics",
         "Atlas module for exploring destinations and traveler support tools",
@@ -455,22 +585,113 @@ const en: Dict = {
       tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
       link: "https://rota-viagens-marco.vercel.app/",
       alt: "Rota — travel and smart itinerary platform, desktop and mobile",
+      section1Marker: "[1] Rota",
+      specs: [
+        { label: "Type", value: "Web / Mobile SaaS (B2C & B2B)" },
+        { label: "Stack", value: "Next.js, React, TypeScript, Tailwind CSS" },
+        { label: "Architecture", value: "App Router, Atlas Module & B2B Agency Flow" },
+        { label: "Scope", value: "Full-Stack Engineering & Deploy (Vercel)" },
+        { label: "Status", value: "In production • Private repository", isStatus: true },
+      ],
+      section2Marker: "[2] Thesis, Flow & Solution",
+      ideaHeading: "How the idea was born",
+      ideaBody:
+        "Building a complete trip itinerary usually means dozens of open tabs, scattered spreadsheets, and rework for agencies. Rota was created to bring everything into one clear flow: pick a destination in Atlas, organize connections and transport step by step, and deliver a conversion-ready B2C & B2B experience.",
+      pillars: [
+        {
+          icon: "route",
+          title: "Guided Itineraries",
+          description: "Clear step-by-step planning for destination, connections, and transport.",
+        },
+        {
+          icon: "compass",
+          title: "Atlas Module",
+          description: "Curated destination discovery paired with practical traveler tools.",
+        },
+        {
+          icon: "building",
+          title: "B2B Agency Flow",
+          description: "Dedicated interactive demo for travel agencies presenting commercial trips.",
+        },
+      ],
+      section3Marker: "[3] Care & Readiness",
+      careHeading: "Security, privacy, and user focus",
+      careBody:
+        "Built for real everyday trip planning: data handled in alignment with LGPD principles, transparent travel preferences, consistent server/route validation, and responsive stability so it runs smoothly across desktop and mobile.",
+      liveCtaLabel: "Visit Rota Live",
+      previewLabels: {
+        phone: "Mobile Flow · Traveler",
+        desktop: "Main Platform",
+        tablet: "Itinerary Panel · Lisbon",
+        mobile: "Mobile",
+      },
+      mobileShowcaseCaption: {
+        tag: "MOBILE INTERFACE",
+        description: "Itinerary planning, interactive map, travel documents, and a pocket translator.",
+      },
     },
     project2: {
       number: "02",
-      name: "MBruno Seguros",
-      type: "WEBSITE",
-      category: "INSTITUTIONAL WEBSITE & QUOTING",
+      shortName: "New B2C SaaS",
+      name: "New B2C SaaS",
+      type: "Subscription-based B2C SaaS",
+      category: "ORGANIC ACQUISITION & SUBSCRIPTION",
+      pitch: "A digital product in development, designed to turn organic discovery into recurring growth.",
       description:
-        "Digital platform built for an insurance broker with an emphasis on crisp brand identity, interface clarity, streamlined insurance quoting, and immediate connection to direct support channels.",
+        "This space is reserved for the next B2C SaaS: a subscription experience focused on organic acquisition. The case study structure is ready for its content, product screens, and launch results.",
       features: [
-        "Insurance quoting",
-        "Modern visual identity",
-        "WhatsApp integration",
+        "Organic acquisition at the core of the experience",
+        "Discovery, activation, and subscription journey",
+        "Product-led, mobile-first interface",
       ],
-      tools: ["UI Design", "Front-end", "Responsive Design", "UX/UI"],
-      link: "https://corretora-mbruno.vercel.app/",
-      alt: "MBruno Seguros Project",
+      tools: ["Product stack to be defined"],
+      link: "#nova-saas-b2c",
+      alt: "Reserved preview for the new B2C SaaS",
+      section1Marker: "[1] New B2C SaaS",
+      specs: [
+        { label: "Type", value: "Subscription-based B2C SaaS" },
+        { label: "Stack", value: "To be defined for the product" },
+        { label: "Architecture", value: "Organic acquisition, activation, and retention" },
+        { label: "Scope", value: "Product and full-stack engineering" },
+        { label: "Status", value: "In development • reserved slot" },
+      ],
+      section2Marker: "[2] Thesis, Flow & Solution",
+      ideaHeading: "A product in the works",
+      ideaBody:
+        "The goal is to build a B2C SaaS that connects organic content to a clear discovery and subscription journey. The problem, flow, and solution details will be shared when the product is ready to launch.",
+      pillars: [
+        {
+          icon: "compass",
+          title: "Organic discovery",
+          description: "Content and experience designed to attract people with genuine intent.",
+        },
+        {
+          icon: "route",
+          title: "Simple activation",
+          description: "A clear journey from the first visit to experiencing product value.",
+        },
+        {
+          icon: "sliders",
+          title: "B2C subscription",
+          description: "Recurring model details will be shared alongside the launch.",
+        },
+      ],
+      section3Marker: "[3] Care & Readiness",
+      careHeading: "Structure reserved for launch",
+      careBody:
+        "Privacy, security, stability, and a clear user experience will be part of product readiness. Technical details and real screens will be published when the SaaS is ready.",
+      liveCtaLabel: "In development",
+      previewLabels: {
+        phone: "Reserved mobile preview",
+        desktop: "Platform preview",
+        tablet: "Panel in development",
+        mobile: "Mobile experience coming soon",
+      },
+      previewPlaceholder: {
+        label: "Reserved slot",
+        description: "Organic acquisition • B2C subscription",
+      },
+      placeholderStatus: "Product details arrive at launch",
     },
   },
 
@@ -481,14 +702,14 @@ const en: Dict = {
     baseTitle: "BASE",
     baseText: "Brazil — 2026",
     skills: ["LANDING PAGES", "CREATIVES", "PAID TRAFFIC", "3D WEBSITES"],
-    sectionTag: "02 / ABOUT ME",
+    sectionTag: "BIOGRAPHY & REPERTOIRE",
     title: ["I CREATE", "DIGITAL", "EXPERIENCES."],
-    titleLine1: "PRECISE INTERFACES,",
-    titleLine2: "HIGH-CONVERTING EXPERIENCES.",
+    titleLine1: "PEOPLE FIRST,",
+    titleLine2: "TECHNOLOGY WITH PURPOSE.",
     description:
-      "Full-stack developer focused on fast digital products, intentional user experiences, and solid software engineering.",
+      "Full-stack developer focused on fast digital products and solid software engineering.",
     paragraph1:
-      "Full-stack developer focused on building fast digital products with intentional user experiences and solid architecture.",
+      "Full-stack developer focused on building fast digital products with solid architecture.",
     paragraph2:
       "I use AI to accelerate delivery, never as a substitute for technical expertise — my foundation comes from hands-on programming before these tools became mainstream. Building a polished interface in minutes is easy; the real difference is delivering secure, genuinely responsive systems without the hidden failures of projects built without engineering.",
     comparison: {
@@ -576,8 +797,8 @@ const en: Dict = {
       },
       {
         number: "02",
-        title: "User Experience (UX)",
-        desc: "Meticulous care for intuitive navigation, subtle micro-interactions, accessibility, and multi-device fluidity.",
+        title: "Front-End Development",
+        desc: "Building responsive interfaces, reusable components, and functional interactions across devices.",
       },
       {
         number: "03",
@@ -588,61 +809,45 @@ const en: Dict = {
   },
 
   skills: {
-    sectionTag: "03 / TECHNICAL CAPABILITIES",
-    title: "Technology, design and end-to-end solutions.",
-    subtitle:
-      "End-to-end development, high-impact interfaces and digital experiences combining performance, design and functionality.",
-    technologiesLabel: "Technologies and tools",
-    specialties: [
-      {
-        number: "01",
-        category: "Full Stack Projects",
-        description: "End-to-end web applications, from interfaces to integrations and deployment.",
-        capabilities: ["Front-end and back-end", "APIs and integrations", "Databases", "Authentication and dashboards", "Infrastructure and deployment"],
-        skills: ["React", "TypeScript", "Next.js", "JavaScript (ES6+)", "Node.js", "Supabase", "PostgreSQL", "RESTful APIs", "Mercado Pago", "Git & GitHub", "Vite", "Vercel Deploy", "Clean Code", "Web Performance"],
-      },
-      {
-        number: "02",
-        category: "Landing Pages & Web Design",
-        description: "Websites and interfaces designed to communicate clearly, adapt to every screen and make each interaction intuitive.",
-        capabilities: ["Landing pages and institutional sites", "UI/UX and responsive design", "Animations and micro-interactions", "Usability and conversion"],
-        skills: ["UI/UX Design", "Responsive Design", "Styled Components", "Tailwind CSS", "HTML5 & CSS3", "Micro-interactions"],
-      },
-      {
-        number: "03",
-        category: "Interactive Experiences",
-        description: "Visual experiments and interactive components exploring motion, depth and modern web technology.",
-        capabilities: ["Dynamic interfaces", "Three-dimensional experiences", "Interactive components", "Visual experimentation"],
-        skills: ["React", "WebGL", "CSS3", "3D Websites", "Interface animation"],
-      },
+    sectionTag: "SKILLS & REPERTOIRE",
+    title: "What I bring to the table",
+    buildTitle: "What I build",
+    buildItems: [
+      { icon: "layers", label: "Web Applications & SaaS (B2C)" },
+      { icon: "smartphone", label: "Responsive Interfaces (mobile-first)" },
+      { icon: "cpu", label: "Lean & low-cost architecture" },
+      { icon: "sparkles", label: "AI automation & workflows" },
+      { icon: "card", label: "E-commerce & payments" },
     ],
-    honorableLabel: "HONORABLE MENTION / EXPERIMENTAL PROJECT",
-    honorableTitle: "Local AI — Intelligent Assistant",
-    honorableDescription: "A personal assistant that chats with models served by local Ollama and can retrieve excerpts from files selected by the user.",
-    honorableFeatureTitle: "AVAILABLE FEATURES",
-    honorableFeatures: [
-      "Local chat with streaming responses and interruption",
-      "Usage profiles and selection of models reported by Ollama",
-      "Document library with local search across up to three excerpts per query",
-      "Local history with JSON import and export",
+    stackTitle: "Stack & Tools",
+    stackItems: [
+      { name: "Next.js / React", level: 92 },
+      { name: "TypeScript / JS", level: 90 },
+      { name: "Tailwind CSS", level: 92 },
+      { name: "Node.js / SQLite / PostgreSQL", level: 82 },
+      { name: "Python / Streamlit", level: 78 },
+      { name: "Git / Vercel / Cloudflare", level: 88 },
     ],
-    honorableExperimentTitle: "EXPERIMENTAL FEATURES",
-    honorableExperiments: [
-      "REA 6.7.0: static analysis of selected code, including JavaScript/Electron projects",
-      "Local PE report with metadata, sections, imported DLLs and candidate strings",
+    languagesTitle: "Languages",
+    languages: [
+      { name: "Portuguese", level: "Native" },
+      { name: "English", level: "Intermediate" },
+      { name: "German", level: "Basic" },
     ],
-    honorableLimitsTitle: "LIMITS AND OPEN ITEMS",
-    honorableLimits: [
-      "Deeper native EXE/DLL analysis depends on a compatible provider, unavailable in the checked environment",
-      "No landing-page template generation module was identified in the inspected code",
+    otherTitle: "Other Skills & Inspiration",
+    otherItems: [
+      "Product mindset",
+      "Simplicity & fast execution",
+      "Attention to detail",
+      "Practical problem solving",
     ],
-    honorableStack: ["Interface · HTML / CSS / JavaScript", "Server · Node.js", "Runtime · Local Ollama", "REA · 6.7.0", "Models · DeepSeek R1 / Qwen*"],
-    honorableModelNote: "*The model catalog is queried at runtime; current availability was not confirmed because the local service was stopped.",
-    honorableImageLabel: "VISUAL PREVIEW",
-    honorableImageCaption: "Interface of the local assistant Íris",
-    honorableImageAlt: "Screenshot of the Íris local assistant interface with chat and Ollama models",
-    honorableWindowLabel: "ÍRIS · LOCAL AI",
-    localLabel: "Runs locally",
+    inspireTitle: "Beyond the Screen",
+    inspireItems: [
+      "Sports",
+      "Football & retro jerseys / streetwear",
+      "Hiking & backpacking",
+      "Online games",
+    ],
   },
 
   resume: {
@@ -653,33 +858,38 @@ const en: Dict = {
     downloadButton: "Download resume",
     viewButton: "View in browser",
     badge: "PDF • ATS Standard • Ready for download",
-    infoText:
-      "Full-Stack Developer and Saas Specialist.",
+    infoText: "Full-Stack Developer & Micro SaaS",
+    pdfLabel: "Resume.pdf",
+    educationLabel: "Education",
+    educationSub: "Engineering & product",
+    experienceLabel: "Experience",
+    experienceSub: "Full-Stack • B2C & B2B",
+    folderStamp: "DOSSIER · MARCO ALVES",
+    folderHint: "Hover or tap the briefcase to pull out the documents",
   },
 
   contact: {
     sectionTag: "05 / CONTACT",
-    titleLine1: "LET'S BUILD",
-    titleLine2: "SOMETHING REMARKABLE?",
-    subtitle:
-      "Available for new projects, digital interface development, and professional partnerships. Feel free to reach out directly.",
-    primaryButton: "Start a conversation on WhatsApp",
+    headline: "THANK YOU FOR MAKING IT THIS FAR",
+    editorialBridge: "and be sure to",
+    callout: "GET IN TOUCH",
+    nokiaAlt: "Editorial retro illustration of a Nokia 3310 mobile phone",
     email: "alvesbmarco@gmail.com",
-    whatsapp: "+55 (54) 99705-3527",
-    whatsappLink: "https://wa.me/54997053527",
-    linkedin: "linkedin.com/in/omarcoalvess",
-    linkedinLink: "https://linkedin.com/in/omarcoalvess",
+    emailLabel: "Email",
+    copyButton: "Copy",
+    copiedFeedback: "Copied!",
+    linkedin: "www.linkedin.com/in/omarcolvess",
+    linkedinLink: "https://www.linkedin.com/in/omarcolvess",
+    linkedinLabel: "LinkedIn",
     github: "github.com/alvesmarcola",
     githubLink: "https://github.com/alvesmarcola",
-    location: "Nova Petrópolis — RS, Brazil",
-    emailLabel: "Email",
-    linkedinLabel: "LinkedIn",
     githubLabel: "GitHub",
-    baseLabel: "Based in",
-    whatsappAriaLabel: "Start a WhatsApp conversation",
+    availabilityNote: "Open to projects, technical partnerships, and Full-Stack opportunities.",
+    location: "Nova Petrópolis, RS • Brazil",
+    emailAriaPrefix: "Send email to",
+    copyEmailAriaLabel: "Copy email address alvesbmarco@gmail.com",
     linkedinAriaLabel: "Marco Alves on LinkedIn",
     githubAriaLabel: "Marco Alves on GitHub",
-    emailAriaPrefix: "Send email to",
   },
 
   footer: {
@@ -716,7 +926,7 @@ const en: Dict = {
   ],
 
   marquees: {
-    heroItems: ["Front-end Development", "UI/UX Design", "3D Websites", "Digital Creatives", "Web Development", "Interactive Experiences"],
+    heroItems: ["Front-end Development", "3D Websites", "Web Development", "Social Media", "Digital Creatives", "Interactive Experiences"],
     closingItems: ["Creativity", "Technology", "Design", "Development", "Innovation", "Digital Experiences"],
     heroLabel: "Specialties",
     closingLabel: "Creativity and technology",
@@ -749,7 +959,7 @@ const en: Dict = {
     label: "05 — START A PARTNERSHIP",
     tagline: "LET'S WORK TOGETHER",
     title: ["Got a", "project", "in mind?"],
-    text: "Landing pages, digital experiences and interfaces designed to turn ideas into visually striking projects.",
+    text: "Landing pages, digital experiences, and occasional social media creative assets with a distinct visual style.",
     button: "START A PROJECT",
   },
 };

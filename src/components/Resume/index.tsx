@@ -1,69 +1,104 @@
-import { Download, ExternalLink, FileText } from "lucide-react";
+import { useState } from "react";
+import { Download, ExternalLink } from "lucide-react";
+import briefcaseImage from "../../assets/maleta.png";
 import { useLanguage } from "../../i18n/useLanguage";
+import { ScrollReveal } from "../ScrollReveal";
 import {
-  ResumeSection as Section,
-  ResumeInner,
-  SectionHeader,
-  SectionTag,
-  SectionTitle,
-  SectionSubtitle,
-  ResumeCard,
-  IconContainer,
-  ResumeHeading,
-  ResumeDesc,
+  BriefcasePhoto,
+  BriefcaseStage,
+  BriefcaseTrigger,
   ButtonRow,
   DownloadBtn,
-  ViewOnlineBtn,
+  FolderHintText,
   FormatBadge,
+  ResumeCard,
+  ResumeInner,
+  ResumePreview,
+  ResumeSection as Section,
+  SectionHeader,
+  SectionSubtitle,
+  SectionTag,
+  SectionTitle,
+  ViewOnlineBtn,
 } from "./style";
+
+// Centralize os assets reais aqui para facilitar substituições futuras.
+export const BRIEFCASE_IMAGE_URL = briefcaseImage;
+export const RESUME_PDF_URL = "/curriculo-marco-alves.pdf";
+export const RESUME_PDF_FILENAME = "Curriculo-Marco-Antonio-Alves.pdf";
 
 export function Resume() {
   const { t } = useLanguage();
   const r = t.resume;
+  const [isBriefcaseOpen, setIsBriefcaseOpen] = useState(false);
 
   return (
     <Section id="curriculo">
       <ResumeInner>
-        <SectionHeader>
-          <SectionTag>{r.sectionTag}</SectionTag>
-          <SectionTitle>{r.title}</SectionTitle>
-          <SectionSubtitle>{r.subtitle}</SectionSubtitle>
-        </SectionHeader>
+        <ScrollReveal>
+          <SectionHeader>
+            <SectionTag>{r.sectionTag}</SectionTag>
+            <SectionTitle>{r.title}</SectionTitle>
+            <SectionSubtitle>{r.subtitle}</SectionSubtitle>
+          </SectionHeader>
+        </ScrollReveal>
 
-        <ResumeCard>
-          <IconContainer>
-            <FileText size={28} />
-          </IconContainer>
-
-          <ResumeHeading>Marco Antonio Alves Bruno</ResumeHeading>
-          <ResumeDesc>{r.infoText}</ResumeDesc>
-
-          <ButtonRow>
-            {/* Botão bem visível para baixar currículo */}
-            <DownloadBtn
-              href="/curriculo-marco-alves.pdf"
-              download="Curriculo-Marco-Antonio-Alves.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={r.downloadButton}
+        <ScrollReveal delay={80}>
+          <ResumeCard>
+            <BriefcaseTrigger
+              type="button"
+              data-open={isBriefcaseOpen}
+              aria-expanded={isBriefcaseOpen}
+              aria-label={r.folderHint}
+              onClick={() => setIsBriefcaseOpen((open) => !open)}
             >
-              <span>{r.downloadButton}</span>
-              <Download size={16} />
-            </DownloadBtn>
+              <BriefcaseStage>
+                <BriefcasePhoto
+                  src={BRIEFCASE_IMAGE_URL}
+                  alt="Maleta de couro com documentos"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(event) => {
+                    event.currentTarget.hidden = true;
+                    event.currentTarget.parentElement?.setAttribute("data-image-missing", "true");
+                  }}
+                />
+              </BriefcaseStage>
+            </BriefcaseTrigger>
+            {isBriefcaseOpen && (
+              <ResumePreview>
+                <iframe
+                  src={`${RESUME_PDF_URL}#toolbar=0&navpanes=0&view=FitH`}
+                  title={r.pdfLabel}
+                />
+              </ResumePreview>
+            )}
 
-            <ViewOnlineBtn
-              href="/curriculo-marco-alves.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={r.viewButton}
-            >
-              <span>{r.viewButton}</span>
-              <ExternalLink size={15} />
-            </ViewOnlineBtn>
-          </ButtonRow>
+            <FolderHintText>{r.folderHint}</FolderHintText>
 
-          <FormatBadge>{r.badge}</FormatBadge>
-        </ResumeCard>
+            <ButtonRow>
+              <DownloadBtn
+                href={RESUME_PDF_URL}
+                download={RESUME_PDF_FILENAME}
+                aria-label={r.downloadButton}
+              >
+                <span>{r.downloadButton}</span>
+                <Download size={16} aria-hidden="true" />
+              </DownloadBtn>
+              <ViewOnlineBtn
+                href={RESUME_PDF_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={r.viewButton}
+              >
+                <span>{r.viewButton}</span>
+                <ExternalLink size={15} aria-hidden="true" />
+              </ViewOnlineBtn>
+            </ButtonRow>
+
+            <FormatBadge>{r.badge}</FormatBadge>
+          </ResumeCard>
+        </ScrollReveal>
       </ResumeInner>
     </Section>
   );

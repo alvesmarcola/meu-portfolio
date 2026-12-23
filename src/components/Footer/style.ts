@@ -2,13 +2,14 @@ import styled from "styled-components";
 
 export const FooterSection = styled.footer`
   width: 100%;
-  padding: 36px 48px;
-  background: var(--portfolio-paper, #fafafa);
+  overflow-x: clip;
+  padding: 28px 48px;
+  background: var(--portfolio-paper-alt, #fafafa);
   color: #71717a;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
 
   @media (max-width: 768px) {
-    padding: 28px 20px;
+    padding: 24px 20px;
   }
 `;
 
@@ -25,13 +26,15 @@ export const FooterInner = styled.div`
 
   @media (max-width: 768px) {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
   }
 `;
 
 export const Copyright = styled.span`
   color: #52525b;
+  line-height: 1.5;
 
   strong {
     color: #111215;
@@ -39,14 +42,18 @@ export const Copyright = styled.span`
   }
 `;
 
-export const FooterLinks = styled.div`
+export const FooterLinks = styled.nav`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
-  row-gap: 10px;
+  justify-content: center;
+  gap: 12px 24px;
 
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
     color: #71717a;
     text-decoration: none;
     transition: color 0.2s ease;
@@ -57,19 +64,22 @@ export const FooterLinks = styled.div`
 
     &:focus-visible {
       outline: 2px solid var(--portfolio-focus-ring);
-      outline-offset: 4px;
-      border-radius: 2px;
+      outline-offset: 2px;
+      border-radius: 4px;
     }
   }
 
   @media (max-width: 640px) {
-    gap: 16px;
+    gap: 4px 12px;
   }
 `;
 
 export const BackToTopBtn = styled.a`
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 8px;
   gap: 6px;
   color: #111215;
   font-weight: 600;
@@ -79,5 +89,11 @@ export const BackToTopBtn = styled.a`
 
   &:hover {
     transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--portfolio-focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
   }
 `;

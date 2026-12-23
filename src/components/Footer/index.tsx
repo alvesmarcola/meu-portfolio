@@ -19,10 +19,10 @@ export function Footer() {
           <strong>{f.name}</strong> — {f.copyright}
         </Copyright>
 
-        <FooterLinks>
+        <FooterLinks aria-label={n.navigationLabel}>
           <a href="#projetos">{n.projects}</a>
-          <a href="#sobre">{n.about}</a>
-          <a href="#habilidades">{n.skills}</a>
+          <a href="#biografia">{n.about}</a>
+          <a href="#skills">{n.skills}</a>
           <a href="#curriculo">{n.resume}</a>
           <a href="#contato">{n.contact}</a>
         </FooterLinks>
