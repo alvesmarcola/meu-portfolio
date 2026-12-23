@@ -254,7 +254,7 @@ export function ProjectCaseStudy({
               </div>
             </MosaicDesktopCard>
 
-            <MosaicSecondaryGrid data-mobile-showcase={Boolean(mobileShowcaseSrc)}>
+            <MosaicSecondaryGrid>
               <MosaicTabletCard
                 style={
                   {
@@ -273,17 +273,16 @@ export function ProjectCaseStudy({
                 <figcaption>{previewLabels.tablet}</figcaption>
               </MosaicTabletCard>
 
-              {!mobileShowcaseSrc && (
-                <MosaicMobileCard>
-                  <div className="screen-wrap">
-                    <ProjectPreview
-                      src={mobileImageSrc}
-                      alt={`${name} — ${previewLabels.mobile}`}
-                      placeholder={previewPlaceholder}
-                    />
-                  </div>
-                </MosaicMobileCard>
-              )}
+              <MosaicMobileCard>
+                <div className="screen-wrap">
+                  <ProjectPreview
+                    src={mobileImageSrc}
+                    alt={`${name} — ${previewLabels.mobile}`}
+                    placeholder={previewPlaceholder}
+                  />
+                </div>
+                <figcaption>{previewLabels.mobile}</figcaption>
+              </MosaicMobileCard>
             </MosaicSecondaryGrid>
           </MosaicCol>
 

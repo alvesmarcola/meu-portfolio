@@ -346,12 +346,11 @@ export const MosaicDesktopCard = styled.figure`
 export const MosaicSecondaryGrid = styled.div`
   @media (max-width: 767px) {
     display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
     align-items: stretch;
-    &[data-mobile-showcase="true"] {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    width: 100%;
+    min-width: 0;
   }
 `;
 
@@ -361,6 +360,7 @@ export const MosaicTabletCard = styled.figure`
   left: 0;
   bottom: 0;
   width: 48%;
+  min-width: 0;
   margin: 0;
   border-radius: 14px;
   overflow: hidden;
@@ -386,15 +386,17 @@ export const MosaicTabletCard = styled.figure`
   }
 
   figcaption {
-    padding: 7px 11px;
+    padding: 8px 10px;
     border-top: 1px solid rgba(21, 21, 21, 0.08);
     background: #ffffff;
     font-family: 'Space Grotesk', monospace, sans-serif;
     font-size: 9.5px;
     font-weight: 600;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #3f3f46;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
   }
 
   @media (max-width: 767px) {
@@ -405,6 +407,18 @@ export const MosaicTabletCard = styled.figure`
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+
+    .screen-wrap {
+      span:first-child {
+        font-size: 8px;
+      }
+
+      span:last-child {
+        font-size: 10px;
+        line-height: 1.3;
+        padding: 0 8px;
+      }
+    }
   }
 `;
 
@@ -414,12 +428,14 @@ export const MosaicMobileCard = styled.figure`
   right: 3%;
   bottom: 6px;
   width: 24%;
+  min-width: 0;
   margin: 0;
   padding: 5px;
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: #141518;
   box-shadow: 0 24px 44px -10px rgba(17, 18, 21, 0.42);
+  overflow: hidden;
 
   .screen-wrap {
     width: 100%;
@@ -437,18 +453,53 @@ export const MosaicMobileCard = styled.figure`
     }
   }
 
+  figcaption {
+    display: none;
+  }
+
   @media (max-width: 767px) {
     position: relative;
     right: auto;
     bottom: auto;
     width: 100%;
+    padding: 0;
     border-radius: 14px;
-    padding: 4px;
+    border: 1px solid rgba(21, 21, 21, 0.16);
+    background: #ffffff;
+    box-shadow: 0 22px 44px -12px rgba(17, 18, 21, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 
     .screen-wrap {
-      height: 100%;
-      aspect-ratio: 9 / 14;
-      border-radius: 10px;
+      aspect-ratio: 16 / 10;
+      border-radius: 0;
+      background: #141518;
+
+      span:first-child {
+        font-size: 8px;
+      }
+
+      span:last-child {
+        font-size: 10px;
+        line-height: 1.3;
+        padding: 0 8px;
+      }
+    }
+
+    figcaption {
+      display: block;
+      padding: 8px 10px;
+      border-top: 1px solid rgba(21, 21, 21, 0.08);
+      background: #ffffff;
+      font-family: 'Space Grotesk', monospace, sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #3f3f46;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
     }
   }
 `;
@@ -711,12 +762,13 @@ export const ReservedStatus = styled.span`
 
 export const MobileShowcaseBlock = styled.figure`
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 16px;
+  min-width: 0;
+  margin: 32px 0 0;
+  padding: 0;
 
-  @media (min-width: 640px) { padding: 0 24px; }
-  @media (min-width: 1024px) { padding: 0 32px; }
+  @media (min-width: 768px) {
+    margin-top: 40px;
+  }
 `;
 
 export const MobileShowcaseHeading = styled.figcaption`
@@ -743,16 +795,16 @@ export const MobileShowcaseHeading = styled.figcaption`
 export const MobileShowcaseFrame = styled.div`
   position: relative;
   width: 100%;
-  height: 320px;
+  height: 360px;
   overflow: hidden;
-  border: 1px solid rgba(226, 232, 240, .8);
-  border-radius: 16px;
-  background: #f8fafc;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
+  border: 1px solid rgba(21, 21, 21, 0.1);
+  border-radius: 18px;
+  background: #f4f3ef;
+  box-shadow: 0 20px 44px -18px rgba(17, 18, 21, 0.16);
 
-  @media (min-width: 640px) { height: 420px; }
-  @media (min-width: 768px) { height: 500px; }
-  @media (min-width: 1024px) { height: 620px; }
+  @media (min-width: 640px) { height: 440px; }
+  @media (min-width: 768px) { height: 520px; }
+  @media (min-width: 1024px) { height: 580px; }
 
   img {
     display: block;

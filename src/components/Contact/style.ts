@@ -88,6 +88,7 @@ export const NokiaStage = styled.div`
   justify-content: center;
   width: 100%;
   margin: 20px 0 16px;
+  background: transparent;
 
   @media (min-width: 768px) {
     margin: 6px 0 4px;
@@ -99,6 +100,7 @@ export const NokiaFrame = styled.div`
   align-items: center;
   justify-content: center;
   padding: 6px;
+  background: transparent;
   transform: rotate(-6deg);
   transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 
@@ -122,8 +124,8 @@ export const NokiaImage = styled.img`
   width: 9rem;
   height: auto;
   max-width: 100%;
-  mix-blend-mode: multiply;
-  filter: grayscale(100%) contrast(1.32) brightness(1.05);
+  background: transparent;
+  filter: grayscale(100%) contrast(1.22);
   user-select: none;
   pointer-events: none;
 
