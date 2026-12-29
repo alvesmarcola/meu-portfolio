@@ -1,33 +1,30 @@
-import type { CSSProperties } from "react";
 import {
   ArrowUpRight,
   Building2,
   Compass,
+  Globe,
   Lock,
   MessageSquare,
+  QrCode,
   Route,
   ShieldCheck,
   SlidersHorizontal,
+  Star,
 } from "lucide-react";
 import { ScrollReveal } from "../ScrollReveal";
-import { LegoAuthorSeal } from "./LegoAuthorSeal";
 import {
   CareCol,
   CaseStudyArticle,
   CommercialCard,
   CommercialFooter,
+  CommercialMeta,
   DarkPhoneMockup,
   FramedMobileCard,
   LiveCtaButton,
-  LiveThumbFrame,
   MosaicCol,
-  MosaicDesktopCard,
-  MosaicMobileCard,
-  MosaicSecondaryGrid,
-  MosaicTabletCard,
-  MobileShowcaseBlock,
-  MobileShowcaseHeading,
-  MobileShowcaseFrame,
+  PreviewCard,
+  PreviewGrid,
+  PreviewImageFrame,
   OverviewCol,
   PhoneDynamicIsland,
   PhoneScreenFrame,
@@ -38,7 +35,6 @@ import {
   ProjectBody,
   ProjectHeading,
   ProjectPitch,
-  ReservedStatus,
   SectionMarker,
   SectionOneGrid,
   SectionThreeContainer,
@@ -49,11 +45,11 @@ import {
   SpecValue,
   StageCaption,
   StatusDot,
+  StackValue,
   SubSectionBody,
   SubSectionTitle,
   ThesisCol,
 } from "./caseStudyStyles";
-import { ScreenPlaceholder } from "./style";
 
 export type ProjectSpecItem = {
   label: string;
@@ -67,13 +63,19 @@ export type ProjectPillarItem = {
   description: string;
 };
 
+export type ProjectGalleryItem = {
+  src?: string;
+  alt: string;
+  label: string;
+  slot?: "hero" | "support";
+};
+
 export type ProjectCaseStudyProps = {
   id?: string;
   name: string;
   pitch: string;
   description: string;
   link: string;
-  imageAlt: string;
   section1Marker: string;
   specs: readonly ProjectSpecItem[];
   section2Marker: string;
@@ -84,50 +86,25 @@ export type ProjectCaseStudyProps = {
   careHeading: string;
   careBody: string;
   liveCtaLabel: string;
-  liveBadge: string;
   privateRepoNote: string;
-  authorStampLabel: string;
-  desktopImageSrc?: string;
-  mobileImageSrc?: string;
+  isPublicDeploy?: boolean;
+  galleryItems: readonly ProjectGalleryItem[];
+  mobileImageSrc: string;
   mobileFrameMode?: "phone" | "photo";
-  mobileShowcaseSrc?: string;
-  mobileShowcaseAlt?: string;
-  mobileShowcaseCaption?: { tag: string; description: string };
-  tabletFocus?: string;
-  tabletZoom?: number;
   previewLabels: {
     phone: string;
     desktop: string;
     tablet: string;
     mobile: string;
   };
-  previewPlaceholder?: {
-    label: string;
-    description: string;
-  };
-  placeholderStatus?: string;
 };
 
 type ProjectPreviewProps = {
-  src?: string;
+  src: string;
   alt: string;
-  placeholder?: ProjectCaseStudyProps["previewPlaceholder"];
 };
 
-function ProjectPreview({ src, alt, placeholder }: ProjectPreviewProps) {
-  if (placeholder) {
-    return (
-      <ScreenPlaceholder>
-        <span>{placeholder.label}</span>
-        <span>{placeholder.description}</span>
-      </ScreenPlaceholder>
-    );
-  }
-
-  if (!src) {
-    throw new Error("Project preview images are required when no placeholder is provided.");
-  }
-
+function ProjectPreview({ src, alt }: ProjectPreviewProps) {
   return <img src={src} alt={alt} loading="lazy" decoding="async" />;
 }
 
@@ -145,6 +122,10 @@ function renderPillarIcon(icon: string) {
       return <ShieldCheck size={17} strokeWidth={1.75} aria-hidden="true" />;
     case "message":
       return <MessageSquare size={17} strokeWidth={1.75} aria-hidden="true" />;
+    case "qr":
+      return <QrCode size={17} strokeWidth={1.75} aria-hidden="true" />;
+    case "star":
+      return <Star size={17} strokeWidth={1.75} aria-hidden="true" />;
     default:
       return <Compass size={17} strokeWidth={1.75} aria-hidden="true" />;
   }
@@ -156,7 +137,6 @@ export function ProjectCaseStudy({
   pitch,
   description,
   link,
-  imageAlt,
   section1Marker,
   specs,
   section2Marker,
@@ -167,21 +147,19 @@ export function ProjectCaseStudy({
   careHeading,
   careBody,
   liveCtaLabel,
-  liveBadge,
   privateRepoNote,
-  authorStampLabel,
-  desktopImageSrc,
+  isPublicDeploy = false,
+  galleryItems,
   mobileImageSrc,
   mobileFrameMode = "phone",
-  mobileShowcaseSrc,
-  mobileShowcaseAlt,
-  mobileShowcaseCaption,
-  tabletFocus = "50% 82%",
-  tabletZoom = 1.38,
   previewLabels,
-  previewPlaceholder,
-  placeholderStatus,
 }: ProjectCaseStudyProps) {
+  const visibleGalleryItems = galleryItems.filter(
+    (item) => typeof item.src === "string" && item.src.trim().length > 0,
+  );
+  const status = specs.find((spec) => spec.isStatus)?.value ?? "Online";
+  const stack = specs.find((spec) => spec.label.toLowerCase() === "stack");
+
   return (
     <CaseStudyArticle id={id} aria-label={name}>
       {/* SEÇÃO [1]: VISÃO GERAL & FICHA TÉCNICA (INVERTIDO) */}
@@ -195,7 +173,6 @@ export function ProjectCaseStudy({
                   <ProjectPreview
                     src={mobileImageSrc}
                     alt={`${name} — ${previewLabels.phone}`}
-                    placeholder={previewPlaceholder}
                   />
                 </PhoneScreenFrame>
               </DarkPhoneMockup>
@@ -204,7 +181,6 @@ export function ProjectCaseStudy({
                 <ProjectPreview
                   src={mobileImageSrc}
                   alt={`${name} — ${previewLabels.phone}`}
-                  placeholder={previewPlaceholder}
                 />
               </FramedMobileCard>
             )}
@@ -236,54 +212,23 @@ export function ProjectCaseStudy({
       <ScrollReveal delay={60}>
         <SectionTwoGrid>
           <MosaicCol>
-            <MosaicDesktopCard>
-              <div className="browser-chrome" aria-hidden="true">
-                <span className="dots">
-                  <span />
-                  <span />
-                  <span />
-                </span>
-                <span className="chip-label">{previewLabels.desktop}</span>
-              </div>
-              <div className="screen-wrap">
-                <ProjectPreview
-                  src={desktopImageSrc}
-                  alt={imageAlt}
-                  placeholder={previewPlaceholder}
-                />
-              </div>
-            </MosaicDesktopCard>
+            <PreviewGrid data-gallery-count={visibleGalleryItems.length}>
+              {visibleGalleryItems.map((item, index) => {
+                const slot = item.slot ?? (index === 0 ? "hero" : "support");
 
-            <MosaicSecondaryGrid>
-              <MosaicTabletCard
-                style={
-                  {
-                    "--tablet-focus": tabletFocus,
-                    "--tablet-zoom": tabletZoom,
-                  } as CSSProperties
-                }
-              >
-                <div className="screen-wrap">
-                  <ProjectPreview
-                    src={desktopImageSrc}
-                    alt={`${name} — ${previewLabels.tablet}`}
-                    placeholder={previewPlaceholder}
-                  />
-                </div>
-                <figcaption>{previewLabels.tablet}</figcaption>
-              </MosaicTabletCard>
-
-              <MosaicMobileCard>
-                <div className="screen-wrap">
-                  <ProjectPreview
-                    src={mobileImageSrc}
-                    alt={`${name} — ${previewLabels.mobile}`}
-                    placeholder={previewPlaceholder}
-                  />
-                </div>
-                <figcaption>{previewLabels.mobile}</figcaption>
-              </MosaicMobileCard>
-            </MosaicSecondaryGrid>
+                return (
+                  <PreviewCard key={item.label + item.src} data-slot={slot}>
+                    <div className="browser-chrome" aria-hidden="true">
+                      <span className="dots"><i /><i /><i /></span>
+                      <span className="chip-label">{item.label}</span>
+                    </div>
+                    <PreviewImageFrame data-slot={slot}>
+                      <ProjectPreview src={item.src!} alt={item.alt} />
+                    </PreviewImageFrame>
+                  </PreviewCard>
+                );
+              })}
+            </PreviewGrid>
           </MosaicCol>
 
           <ThesisCol>
@@ -316,56 +261,41 @@ export function ProjectCaseStudy({
           </CareCol>
 
           <CommercialCard>
-            <LiveThumbFrame>
-              <ProjectPreview
-                src={desktopImageSrc}
-                alt={imageAlt}
-                placeholder={previewPlaceholder}
-              />
-              <span className="live-pill" data-placeholder={Boolean(previewPlaceholder)}>
-                {!previewPlaceholder && <StatusDot aria-hidden="true" />}
-                {previewPlaceholder?.label ?? liveBadge}
-              </span>
-              <div className="seal-corner">
-                <LegoAuthorSeal label={authorStampLabel} />
+            <CommercialMeta>
+              <div className="status-line">
+                <StatusDot aria-hidden="true" />
+                <span>{status}</span>
               </div>
-            </LiveThumbFrame>
-
-            <CommercialFooter>
-              {placeholderStatus ? (
-                <ReservedStatus>{placeholderStatus}</ReservedStatus>
-              ) : (
+              {stack && (
                 <>
-                  <LiveCtaButton
-                    href={link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${liveCtaLabel} — ${name}`}
-                  >
-                    <span>{liveCtaLabel}</span>
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </LiveCtaButton>
-
-                  <PrivateRepoNote>
-                    <Lock size={12} aria-hidden="true" />
-                    <span>{privateRepoNote}</span>
-                  </PrivateRepoNote>
+                  <h5>{stack.label}</h5>
+                  <StackValue>{stack.value}</StackValue>
                 </>
               )}
+            </CommercialMeta>
+
+            <CommercialFooter>
+              <LiveCtaButton
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name}: ${liveCtaLabel}`}
+              >
+                <span>{liveCtaLabel}</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </LiveCtaButton>
+
+              <PrivateRepoNote>
+                {isPublicDeploy ? (
+                  <Globe size={12} aria-hidden="true" />
+                ) : (
+                  <Lock size={12} aria-hidden="true" />
+                )}
+                <span>{privateRepoNote}</span>
+              </PrivateRepoNote>
             </CommercialFooter>
           </CommercialCard>
         </SectionThreeContainer>
-        {mobileShowcaseSrc && mobileShowcaseAlt && mobileShowcaseCaption && (
-          <MobileShowcaseBlock>
-            <MobileShowcaseHeading>
-              <span>{mobileShowcaseCaption.tag}</span>
-              <p>{mobileShowcaseCaption.description}</p>
-            </MobileShowcaseHeading>
-            <MobileShowcaseFrame>
-              <img src={mobileShowcaseSrc} alt={mobileShowcaseAlt} loading="lazy" decoding="async" />
-            </MobileShowcaseFrame>
-          </MobileShowcaseBlock>
-        )}
       </ScrollReveal>
     </CaseStudyArticle>
   );

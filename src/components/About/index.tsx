@@ -62,7 +62,7 @@ const paintColors = [
 ];
 
 // Altere este caminho ao substituir a fotografia de perfil.
-export const PHOTO_SRC = marcoPhoto;
+const PHOTO_SRC = marcoPhoto;
 
 export function About() {
   const { t } = useLanguage();

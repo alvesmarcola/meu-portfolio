@@ -23,9 +23,9 @@ import {
 } from "./style";
 
 // Centralize os assets reais aqui para facilitar substituições futuras.
-export const BRIEFCASE_IMAGE_URL = briefcaseImage;
-export const RESUME_PDF_URL = "/curriculo-marco-alves.pdf";
-export const RESUME_PDF_FILENAME = "Curriculo-Marco-Antonio-Alves.pdf";
+const BRIEFCASE_IMAGE_URL = briefcaseImage;
+const RESUME_PDF_URL = "/curriculo-marco-alves.pdf";
+const RESUME_PDF_FILENAME = "Curriculo-Marco-Antonio-Alves.pdf";
 
 export function Resume() {
   const { t } = useLanguage();

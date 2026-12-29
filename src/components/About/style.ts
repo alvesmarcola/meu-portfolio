@@ -49,7 +49,7 @@ export const PaintTitlebar = styled.div`
   .window-controls i { display: grid; place-items: center; width: 21px; height: 20px; border: 2px outset #eee; color: #111; background: #c0c0c0; font: bold 13px/1 Arial,sans-serif; font-style: normal; text-shadow: none; }
 `;
 export const PaintMenu = styled.div`
-  display: flex; gap: 17px; padding: 6px 9px; color: #111; font-size: 11px; white-space: nowrap;
+  display: flex; flex-wrap: wrap; gap: 4px 17px; padding: 6px 9px; color: #111; font-size: 11px;
   background: #c0c0c0; border-bottom: 1px solid #777;
 `;
 export const PaintWorkspace = styled.div`

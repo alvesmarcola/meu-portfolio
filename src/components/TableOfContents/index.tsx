@@ -32,11 +32,11 @@ type IndexFolder = {
   ariaLabel: string;
 };
 
-export const CODE_LAB_URL = "https://github.com/omarcoalvess";
+const CODE_LAB_URL = "https://github.com/omarcoalvess";
 
-export const INDEX_FOLDERS: readonly IndexFolder[] = [
+const INDEX_FOLDERS: readonly IndexFolder[] = [
   { number: "01", title: "Rota", subtitle: "SaaS · Logística & Rotas", href: "#rota", kind: "rota", ariaLabel: "Ir para Rota, SaaS de logística e rotas" },
-  { number: "02", title: "Nova SaaS B2C", subtitle: "Em desenvolvimento · Assinatura", href: "#nova-saas-b2c", kind: "paper", ariaLabel: "Ir para a Nova SaaS B2C em desenvolvimento" },
+  { number: "02", title: "Placas Connect", subtitle: "QR Code · NFC · Avaliações", href: "#placas-connect", kind: "paper", ariaLabel: "Ir para o estudo de caso Placas Connect" },
   { number: "03", title: "Código & Lab", subtitle: "GitHub · Repositórios", href: CODE_LAB_URL, kind: "external", ariaLabel: "Abrir o perfil GitHub de Marco Alves em nova aba" },
   { number: "04", title: "Skills & Repertório", subtitle: "Habilidades · Tecnologias", href: "#skills", kind: "paper", ariaLabel: "Ir para Skills e Repertório" },
   { number: "05", title: "Biografia", subtitle: "Trajetória · Sobre mim", href: "#biografia", kind: "paper", ariaLabel: "Ir para a biografia" },

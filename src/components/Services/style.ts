@@ -2,6 +2,7 @@ import styled from "styled-components";
 
 export const ServicesContainer = styled.section`
   min-height: 100vh;
+  min-height: 100svh;
 
   padding: 120px 48px 100px;
 

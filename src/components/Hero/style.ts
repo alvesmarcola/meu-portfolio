@@ -26,6 +26,7 @@ export const HeroSection = styled.header`
   position: relative;
   isolation: isolate;
   width: 100%;
+  min-height: 100vh;
   min-height: 100svh;
   overflow-x: clip;
   display: flex;
