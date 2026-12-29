@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useProjectMotion() {
+export function useProjectMotion(intensity = 1) {
   const rootRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -56,17 +56,18 @@ export function useProjectMotion() {
       if (!bounds.width || !bounds.height) return;
       const x = (event.clientX - bounds.left) / bounds.width - 0.5;
       const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      const motion = Math.max(0, Math.min(intensity, 1));
 
-      scene.style.setProperty("--rotate-x", `${-y * 3}deg`);
-      scene.style.setProperty("--rotate-y", `${x * 4}deg`);
-      scene.style.setProperty("--parallax-x", `${x * 8}px`);
-      scene.style.setProperty("--parallax-y", `${y * 8}px`);
-      scene.style.setProperty("--window-x", `${x * 9}px`);
-      scene.style.setProperty("--window-y", `${y * 7}px`);
-      scene.style.setProperty("--phone-x", `${-x * 18}px`);
-      scene.style.setProperty("--phone-y", `${-y * 14}px`);
-      scene.style.setProperty("--detail-x", `${x * 22}px`);
-      scene.style.setProperty("--detail-y", `${y * 16}px`);
+      scene.style.setProperty("--rotate-x", `${-y * 3 * motion}deg`);
+      scene.style.setProperty("--rotate-y", `${x * 4 * motion}deg`);
+      scene.style.setProperty("--parallax-x", `${x * 8 * motion}px`);
+      scene.style.setProperty("--parallax-y", `${y * 8 * motion}px`);
+      scene.style.setProperty("--window-x", `${x * 9 * motion}px`);
+      scene.style.setProperty("--window-y", `${y * 7 * motion}px`);
+      scene.style.setProperty("--phone-x", `${-x * 18 * motion}px`);
+      scene.style.setProperty("--phone-y", `${-y * 14 * motion}px`);
+      scene.style.setProperty("--detail-x", `${x * 22 * motion}px`);
+      scene.style.setProperty("--detail-y", `${y * 16 * motion}px`);
     };
 
     scene.addEventListener("pointermove", handlePointerMove, { passive: true });
@@ -77,7 +78,7 @@ export function useProjectMotion() {
       scene.removeEventListener("pointermove", handlePointerMove);
       scene.removeEventListener("pointerleave", resetTilt);
     };
-  }, []);
+  }, [intensity]);
 
   return { rootRef, isVisible };
 }

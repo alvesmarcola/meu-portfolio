@@ -3,6 +3,7 @@ import styled from "styled-components";
 export const HeaderContainer = styled.header`
   width: 100%;
   min-height: 100vh;
+  min-height: 100svh;
 
   padding: 40px 48px 30px;
 
@@ -174,7 +175,7 @@ export const BigTitle = styled.h1`
   }
 
   @media (max-width: 768px) {
-    margin: 0 -5px;
+    margin: 0;
 
     font-size: clamp(70px, 21vw, 160px);
     line-height: 0.8;
